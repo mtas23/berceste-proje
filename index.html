@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YeşilBakiye | Sürdürülebilir Yaşamın Dijital Cüzdanı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald900: '#064e3b',
+            emerald800: '#065f46',
+            mint50: '#f0fbf5',
+            mint100: '#dcf5e7',
+            mint200: '#bde9d1',
+            mint300: '#8fd8b3'
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: linear-gradient(180deg, #f0fbf5 0%, #ffffff 45%, #f0fbf5 100%); }
+    .ring-anim { transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1), stroke .5s ease; }
+    .bar-anim { transition: width 1s cubic-bezier(.4,0,.2,1); }
+    .fade-in { animation: fadeIn .5s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(6,78,59,.35); }
+    .toast { transition: opacity .3s ease, transform .3s ease; }
+    .toast.hidden-toast { opacity: 0; transform: translateY(20px); pointer-events: none; }
+
+    /* OCR tarama animasyonu */
+    @keyframes scanLine { 0% { top: 0; } 50% { top: calc(100% - 3px); } 100% { top: 0; } }
+    .scan-line { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #10b981, transparent); box-shadow: 0 0 14px 3px rgba(16,185,129,.55); animation: scanLine 1.5s ease-in-out infinite; }
+    @keyframes loadBar { from { width: 0%; } to { width: 100%; } }
+    .load-bar { animation: loadBar 1.5s linear forwards; }
+
+    /* Rozet vurgusu */
+    @keyframes badgePulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.7); transform: scale(1); } 40% { transform: scale(1.08); } 100% { box-shadow: 0 0 0 16px rgba(16,185,129,0); transform: scale(1); } }
+    .pulse-badge { animation: badgePulse 1.1s ease-out 2; }
+
+    /* Form alanı vurgusu */
+    @keyframes flashField { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); } 100% { box-shadow: 0 0 0 10px rgba(16,185,129,0); } }
+    .flash-field { animation: flashField .8s ease-out; }
+
+    /* Konfeti */
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+    .confetti-piece { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall linear forwards; }
+
+    .coupon-box { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.0) 0 10px, rgba(255,255,255,.12) 10px 20px); }
+
+    /* Adım modülü & bilet */
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(10px) scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.05); } }
+    .float-up { animation: floatUp 1.6s ease-out forwards; }
+    @keyframes readyPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.65); } 100% { box-shadow: 0 0 0 18px rgba(16,185,129,0); } }
+    .ready-pulse { animation: readyPulse 1.2s ease-out 3; }
+    @keyframes liveDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+    .live-dot { animation: liveDot 1.2s ease-in-out infinite; }
+    @keyframes urgent { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .urgent { animation: urgent .6s ease-in-out infinite; }
+    .qr-wrap svg { display: block; width: 100%; height: 100%; border-radius: 12px; }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-mint200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald900 text-mint200 shadow-md">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald900">Yeşil<span class="text-emerald-500">Bakiye</span></span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <div id="carbonBadge" class="flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full pl-2 pr-3 sm:pr-4 py-1.5 font-semibold">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 1 0 6 13a4 4 0 0 0 .5 8h11"/></svg>
+          </span>
+          <span><span class="hidden sm:inline text-emerald-700 font-medium">Engellenen Karbon:</span> <span id="carbonValue">42.5</span> kg CO<sub>2</sub></span>
+        </div>
+        <div id="pointsBadge" class="flex items-center gap-2 bg-emerald900 text-white rounded-full pl-2 pr-3 sm:pr-4 py-1.5 font-semibold shadow">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-amber-300 text-emerald900">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+          <span><span class="hidden sm:inline text-mint200 font-medium">Yeşil Puan:</span> <span id="pointsValue">1.250</span> YP</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-4 fade-in">
+    <div class="rounded-3xl bg-gradient-to-br from-emerald900 via-emerald800 to-emerald-600 text-white px-6 sm:px-10 py-8 sm:py-10 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10"></div>
+      <div class="absolute right-24 -bottom-16 w-44 h-44 rounded-full bg-white/5"></div>
+      <p class="text-mint200 text-sm font-semibold uppercase tracking-widest mb-2">Hoş geldin, Yeşil Kahraman 🌱</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight max-w-2xl">Her tasarruf, her adım ve her geri dönüşüm cüzdanına <span class="text-mint300">yeşil bakiye</span> olarak yansır.</h1>
+      <p class="mt-3 text-mint100/90 max-w-2xl text-sm sm:text-base">Faturalarını düşür, yürüyerek puan topla, puanlarını indirime ve ücretsiz toplu taşımaya dönüştür.</p>
+    </div>
+  </section>
+
+  <!-- ANA PANELLER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- SOL PANEL: FATURA -->
+    <section class="bg-white rounded-3xl border border-mint200 shadow-sm p-5 sm:p-7 fade-in">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-xl bg-mint100 text-emerald-700 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+        </span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-emerald900">Fatura Tasarruf &amp; İndirim</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Tasarruf hedefini tamamla, sonraki faturada indirim kazan.</p>
+        </div>
+      </div>
+
+      <!-- Sekmeler -->
+      <div id="billTabs" class="grid grid-cols-3 gap-1.5 p-1.5 bg-mint50 border border-mint200 rounded-2xl mb-6" role="tablist">
+        <button data-tab="electric" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>⚡</span><span>Elektrik</span>
+        </button>
+        <button data-tab="water" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>💧</span><span>Su</span>
+        </button>
+        <button data-tab="gas" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>🔥</span><span>Doğalgaz</span>
+        </button>
+      </div>
+
+      <!-- Dairesel Gösterge -->
+      <div class="flex flex-col items-center">
+        <div class="relative w-60 h-60 sm:w-72 sm:h-72">
+          <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90">
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#dcf5e7" stroke-width="18"></circle>
+            <circle id="ringProgress" cx="110" cy="110" r="90" fill="none" stroke="#059669" stroke-width="18" stroke-linecap="round"
+                    stroke-dasharray="565.49" stroke-dashoffset="565.49" class="ring-anim"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span id="ringPercent" class="text-5xl sm:text-6xl font-extrabold text-emerald900">%0</span>
+            <span class="text-sm font-semibold text-emerald-600 mt-1">Doldu</span>
+            <span id="ringBadge" class="mt-2 text-xs font-bold bg-amber-100 text-amber-700 rounded-full px-3 py-1">%15 İndirim Hedefi</span>
+          </div>
+        </div>
+
+        <div id="billMessage" class="mt-5 w-full bg-mint50 border border-mint200 rounded-2xl px-4 py-3 text-center text-sm sm:text-base text-emerald900 font-medium"></div>
+
+        <!-- Kupon alanı (hedef %100 olunca görünür) -->
+        <div id="couponBox" class="hidden coupon-box mt-4 w-full rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald900 text-white p-5 text-center shadow-lg">
+          <p class="text-lg font-extrabold">🎉 Tebrikler! Tasarruf hedefini tamamladın!</p>
+          <p class="text-sm text-mint100 mt-1">Bir sonraki faturanda geçerli <b>%15 indirim</b> kuponun hazır:</p>
+          <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
+            <span id="couponCode" class="font-mono font-extrabold text-xl tracking-widest bg-white/15 border-2 border-dashed border-white/60 rounded-xl px-4 py-2.5">YB-INDIRIM15</span>
+            <button id="copyCouponBtn" class="bg-white text-emerald900 font-bold rounded-xl px-4 py-2.5 hover:bg-mint100 transition text-sm">📋 Kopyala</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 w-full mt-4 text-center">
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Geçen Ay</p>
+            <p id="statPrev" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Bu Ay</p>
+            <p id="statNow" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Hedef</p>
+            <p id="statGoal" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+        </div>
+
+        <button id="uploadBtn" class="mt-6 w-full flex items-center justify-center gap-2 bg-emerald900 hover:bg-emerald800 active:scale-[.99] text-white font-semibold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          Örnek Fatura Yükle ve Analiz Et
+        </button>
+      </div>
+    </section>
+
+    <!-- SAĞ PANEL: ULAŞIM -->
+    <section class="bg-white rounded-3xl border border-mint200 shadow-sm p-5 sm:p-7 fade-in flex flex-col">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-xl bg-mint100 text-emerald-700 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+        </span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-emerald900">Sürdürülebilir Ulaşım</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Yürü, hedefi doldur, ücretsiz toplu taşıma kazan.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-gradient-to-br from-mint50 to-mint100 border border-mint200 p-5 sm:p-6">
+        <div class="flex items-end justify-between flex-wrap gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-emerald-700 font-semibold">Aylık Adım Hedefi</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald900"><span id="stepsNow">175.000</span> <span class="text-slate-400 font-semibold text-lg">/ 200.000 Adım</span></p>
+          </div>
+          <span id="stepsPct" class="text-sm font-bold bg-white border border-mint200 text-emerald-700 rounded-full px-3 py-1">%87,5</span>
+        </div>
+
+        <div class="mt-4 h-5 w-full bg-white rounded-full border border-mint200 overflow-hidden">
+          <div id="stepsBar" class="bar-anim h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-700" style="width:0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 px-0.5">
+          <span>0</span><span>50K</span><span>100K</span><span>150K</span><span>200K</span>
+        </div>
+        <p id="stepsRemaining" class="mt-3 text-sm text-emerald900 font-medium"></p>
+
+        <button id="addStepsBtn" type="button" class="mt-4 w-full flex items-center justify-center gap-2 bg-emerald900 hover:bg-emerald800 active:scale-[.99] text-white font-semibold rounded-xl py-3 shadow-lg shadow-emerald-900/20 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          +10.000 Adım Ekle (Demo Simülasyonu)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+        <div class="bg-mint50 border border-mint200 rounded-xl py-3">
+          <p class="text-lg">🚶</p>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400">Günlük Ort.</p>
+          <p class="font-bold text-emerald900 text-sm">~<span id="dailyAvg">5.833</span></p>
+        </div>
+        <div id="carbonCard" class="relative bg-mint100 border border-emerald-300 rounded-xl py-3">
+          <p class="text-lg">🌍</p>
+          <p class="text-[11px] uppercase tracking-wide text-emerald-700 font-semibold">Önlenen Karbon</p>
+          <p class="font-extrabold text-emerald900 text-sm"><span id="stepCarbon">17,5</span> kg CO₂</p>
+          <p class="text-[10px] text-emerald-700">≈ <span id="stepKm">131</span> km yürüyüş</p>
+        </div>
+        <div class="bg-mint50 border border-mint200 rounded-xl py-3">
+          <p class="text-lg">🔥</p>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400">Seri</p>
+          <p class="font-bold text-emerald900 text-sm">12 gün</p>
+        </div>
+      </div>
+      <p class="mt-2 text-[11px] text-slate-400 text-center leading-snug">Hesap: 1 adım ≈ 0,75 m · otomobil ortalaması ≈ 133 g CO₂/km → adım başına ≈ 0,1 g CO₂ (örnek değerler).</p>
+
+      <div class="mt-auto pt-6 space-y-3">
+        <button id="ticketBtn" disabled class="w-full flex items-center justify-center gap-2 font-semibold rounded-2xl py-3.5 transition bg-slate-200 text-slate-400 cursor-not-allowed">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+          Ücretsiz Toplu Taşıma Bileti Oluştur
+        </button>
+        <p id="ticketHint" class="text-xs text-center text-slate-500">Bilet, aylık adım hedefi tamamlandığında aktifleşir.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALT BÖLÜM: DOA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 pt-4">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 bg-mint100 rounded-full px-3 py-1 mb-3">DOA Entegrasyonu</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald900">Devletin Depozito Sistemiyle Tam Uyum</h2>
+      <p class="mt-2 text-slate-500 text-sm sm:text-base">YeşilBakiye, mevcut DOA (Depozito) altyapısının üzerine kurulur; her iade bir kazanca dönüşür.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">♻️</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">Ambalajı İade Et</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Depozitolu şişe ve kutularını DOA toplama noktalarındaki makinelere bırak; depozito bedelin hesabına yansısın.</p>
+      </article>
+
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">🔗</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">Otomatik Eşleşme</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">İade fişindeki kod, YeşilBakiye hesabınla eşleşir. Ek bir adım olmadan her ambalaj kayda geçer.</p>
+      </article>
+
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">⭐</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">Yeşil Puana Dönüşüm</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Geri dönüştürdüğün her ambalaj Yeşil Puan ve engellenen karbon olarak panelinde görünür; puanlar indirime dönüşür.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="border-t border-mint200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+      <p class="font-semibold text-emerald900">🌿 YeşilBakiye</p>
+      <p>Hackathon prototipi · Tüm veriler örnek amaçlıdır.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] max-w-[92%] sm:max-w-md bg-emerald900 text-white rounded-2xl shadow-2xl px-5 py-3.5 text-sm font-medium flex items-start gap-3">
+    <span class="text-lg leading-none">ℹ️</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- KONFETİ KATMANI -->
+  <div id="confettiLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-[80]"></div>
+
+  <!-- FATURA ANALİZ MODALI -->
+  <div id="analysisModal" class="hidden fixed inset-0 z-50 bg-emerald900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl fade-in max-h-[94vh] overflow-y-auto my-auto">
+
+      <div class="bg-gradient-to-br from-emerald900 to-emerald-600 text-white px-6 py-5 flex items-start justify-between gap-3 rounded-t-3xl">
+        <div>
+          <p class="text-mint200 text-xs uppercase tracking-widest font-semibold">Yapay Zeka Destekli</p>
+          <h3 class="text-xl font-extrabold">Fatura Yükle ve Analiz Et</h3>
+        </div>
+        <button id="modalCloseX" aria-label="Kapat" class="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg leading-none transition">✕</button>
+      </div>
+
+      <!-- GÖRÜNÜM 1: FORM -->
+      <div id="viewForm" class="p-6">
+        <p class="text-sm font-semibold text-emerald900 mb-2">1. Fatura Türü</p>
+        <div id="typeSelector" class="grid grid-cols-3 gap-2 mb-5">
+          <button type="button" data-type="electric" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">⚡ Elektrik</button>
+          <button type="button" data-type="water" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">💧 Su</button>
+          <button type="button" data-type="gas" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">🔥 Doğalgaz</button>
+        </div>
+
+        <p class="text-sm font-semibold text-emerald900 mb-2">2. Tüketim Değerleri</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs text-slate-500 font-medium">Geçen Ay Tüketimi</span>
+            <div class="mt-1 flex items-center rounded-xl border border-mint200 bg-mint50 focus-within:border-emerald-500 focus-within:bg-white transition overflow-hidden">
+              <input id="inPrev" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 240" class="w-full bg-transparent px-3 py-3 outline-none text-emerald900 font-semibold" />
+              <span class="unit-label px-3 text-sm text-slate-400 font-medium">kWh</span>
+            </div>
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-500 font-medium">Bu Ay Tüketimi</span>
+            <div class="mt-1 flex items-center rounded-xl border border-mint200 bg-mint50 focus-within:border-emerald-500 focus-within:bg-white transition overflow-hidden">
+              <input id="inNow" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 190" class="w-full bg-transparent px-3 py-3 outline-none text-emerald900 font-semibold" />
+              <span class="unit-label px-3 text-sm text-slate-400 font-medium">kWh</span>
+            </div>
+          </label>
+        </div>
+        <p id="formError" class="hidden mt-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <button id="demoFillBtn" type="button" class="mt-4 w-full text-sm font-semibold text-emerald-700 bg-mint50 hover:bg-mint100 border border-dashed border-emerald-300 rounded-xl py-3 transition">
+          ✨ Otomatik Tasarruflu Fatura Doldur (Demo)
+        </button>
+
+        <button id="analyzeBtn" type="button" class="mt-3 w-full bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">
+          Analiz Et
+        </button>
+      </div>
+
+      <!-- GÖRÜNÜM 2: OCR YÜKLENİYOR -->
+      <div id="viewLoading" class="hidden p-6 sm:p-8 text-center">
+        <div class="relative mx-auto w-44 h-56 bg-white border border-mint200 rounded-xl shadow-md overflow-hidden p-4 text-left">
+          <div class="h-3 w-20 bg-emerald-200 rounded mb-3"></div>
+          <div class="h-2 w-full bg-slate-100 rounded mb-2"></div>
+          <div class="h-2 w-5/6 bg-slate-100 rounded mb-2"></div>
+          <div class="h-2 w-4/6 bg-slate-100 rounded mb-5"></div>
+          <div class="h-2 w-full bg-mint100 rounded mb-2"></div>
+          <div class="h-2 w-full bg-mint100 rounded mb-2"></div>
+          <div class="h-2 w-3/4 bg-mint100 rounded mb-5"></div>
+          <div class="h-6 w-24 bg-emerald-100 rounded ml-auto"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="mt-6 flex items-center justify-center gap-3 text-emerald900 font-bold">
+          <svg class="w-5 h-5 animate-spin text-emerald-600" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".25" stroke-width="4"></circle><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span>Yapay Zeka Fatura Okuyor (OCR)...</span>
+        </div>
+        <p id="ocrSub" class="mt-2 text-sm text-slate-500">Tüketim değerleri okunuyor…</p>
+        <div class="mt-4 h-2 w-full bg-mint100 rounded-full overflow-hidden">
+          <div id="ocrBar" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- GÖRÜNÜM 3: SONUÇ -->
+      <div id="viewResult" class="hidden p-6"></div>
+    </div>
+  </div>
+
+  <!-- BİLET MODALI -->
+  <div id="ticketModal" class="hidden fixed inset-0 z-50 bg-emerald900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl fade-in my-auto">
+      <div class="bg-gradient-to-br from-emerald900 to-emerald-600 text-white px-6 py-5 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-mint200 text-xs uppercase tracking-widest font-semibold">Ücretsiz Toplu Taşıma</p>
+          <h3 class="text-xl font-extrabold">Yeşil Bilet</h3>
+        </div>
+        <button id="ticketCloseX" aria-label="Kapat" class="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg leading-none transition">✕</button>
+      </div>
+
+      <div class="p-6 text-center">
+        <div id="ticketStatus" class="inline-flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full px-4 py-2 text-sm font-bold">
+          <span id="statusDot" class="live-dot w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="statusText">1 Ücretsiz Toplu Taşıma Biniş Hakkı Aktif</span>
+        </div>
+
+        <!-- QR KOD -->
+        <div class="relative mx-auto mt-5 w-56 h-56 sm:w-60 sm:h-60 p-1.5 bg-white border-2 border-mint200 rounded-2xl shadow-inner">
+          <div id="qrHolder" class="qr-wrap w-full h-full"></div>
+          <div id="qrExpired" class="hidden absolute inset-0 rounded-2xl bg-white/90 backdrop-blur-[2px] flex-col items-center justify-center text-center p-4">
+            <span class="text-4xl">⏱️</span>
+            <p class="mt-2 font-extrabold text-emerald900">QR kod süresi doldu</p>
+            <p class="text-xs text-slate-500 mt-1">Güvenlik için kod 60 saniyede bir yenilenir.</p>
+          </div>
+        </div>
+
+        <p id="ticketCode" class="mt-4 font-mono font-bold text-emerald900 tracking-widest text-lg"></p>
+        <p class="text-xs text-slate-500">QR kodu turnikedeki okuyucuya gösterin.</p>
+
+        <!-- GERİ SAYIM -->
+        <div class="mt-4 rounded-2xl bg-mint50 border border-mint200 p-4">
+          <div class="flex items-baseline justify-center gap-1.5">
+            <span id="countNum" class="inline-block text-4xl font-extrabold tabular-nums text-emerald900">60</span>
+            <span class="text-sm font-semibold text-slate-500">saniye</span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mt-0.5">QR kodun kalan geçerlilik süresi</p>
+          <div class="mt-3 h-2.5 bg-white rounded-full overflow-hidden border border-mint200">
+            <div id="countBar" class="h-full rounded-full bg-emerald-500" style="width:100%"></div>
+          </div>
+        </div>
+
+        <button id="refreshQrBtn" type="button" class="hidden mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 transition">🔄 Yeni QR Kod Oluştur</button>
+        <button id="closeModal" type="button" class="mt-3 w-full bg-emerald900 hover:bg-emerald800 text-white font-semibold rounded-xl py-3 transition">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* =========================================================
+   KÜTÜPHANESİZ QR KOD ÜRETİCİ (bayt modu, hata düzeltme: M, sürüm 1-10)
+========================================================= */
+var QR = (function () {
+  'use strict';
+
+  var ECC_PER_BLOCK = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26]; // seviye M
+  var NUM_BLOCKS    = [-1,  1,  1,  1,  2,  2,  4,  4,  4,  5,  5]; // seviye M
+  var MAX_VER = 10;
+
+  function rawModules(ver) {
+    var r = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var na = Math.floor(ver / 7) + 2;
+      r -= (25 * na - 10) * na - 55;
+      if (ver >= 7) r -= 36;
+    }
+    return r;
+  }
+  function dataCodewords(ver) {
+    return Math.floor(rawModules(ver) / 8) - ECC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+  }
+
+  /* ---- Reed-Solomon (GF(256), polinom 0x11D) ---- */
+  function gfMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function rsDivisor(deg) {
+    var res = [], i, j;
+    for (i = 0; i < deg; i++) res.push(0);
+    res[deg - 1] = 1;
+    var root = 1;
+    for (i = 0; i < deg; i++) {
+      for (j = 0; j < deg; j++) {
+        res[j] = gfMul(res[j], root);
+        if (j + 1 < deg) res[j] ^= res[j + 1];
+      }
+      root = gfMul(root, 2);
+    }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = div.map(function () { return 0; });
+    data.forEach(function (b) {
+      var f = b ^ res.shift();
+      res.push(0);
+      div.forEach(function (c, i) { res[i] ^= gfMul(c, f); });
+    });
+    return res;
+  }
+
+  /* ---- Veri kodlama ---- */
+  function encodeData(bytes, ver) {
+    var cap = dataCodewords(ver) * 8, bits = [], i, k;
+    function put(val, len) { for (var j = len - 1; j >= 0; j--) bits.push((val >>> j) & 1); }
+    put(4, 4);                                   // bayt modu
+    put(bytes.length, ver < 10 ? 8 : 16);        // karakter sayısı
+    bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap - bits.length));      // bitiş
+    while (bits.length % 8) bits.push(0);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var out = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var v = 0;
+      for (k = 0; k < 8; k++) v = (v << 1) | bits[i + k];
+      out.push(v);
+    }
+    return out;
+  }
+
+  function addEccAndInterleave(data, ver) {
+    var nb = NUM_BLOCKS[ver], eccLen = ECC_PER_BLOCK[ver];
+    var raw = Math.floor(rawModules(ver) / 8);
+    var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    var blocks = [], div = rsDivisor(eccLen), k = 0, i, j;
+    for (i = 0; i < nb; i++) {
+      var dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1));
+      k += dat.length;
+      var ecc = rsRemainder(dat, div);
+      if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    var res = [];
+    for (i = 0; i < blocks[0].length; i++) {
+      for (j = 0; j < blocks.length; j++) {
+        if (i !== shortLen - eccLen || j >= nShort) res.push(blocks[j][i]);
+      }
+    }
+    return res;
+  }
+
+  /* ---- Matris ---- */
+  function alignPositions(ver) {
+    if (ver === 1) return [];
+    var na = Math.floor(ver / 7) + 2;
+    var step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2;
+    var res = [6];
+    for (var pos = ver * 4 + 10; res.length < na; pos -= step) res.splice(1, 0, pos);
+    return res;
+  }
+
+  function penalty(mod) {
+    var n = mod.length, score = 0, x, y, i, dark = 0;
+    var lines = [];
+    for (y = 0; y < n; y++) {
+      lines.push(mod[y]);
+      var col = [];
+      for (x = 0; x < n; x++) { col.push(mod[x][y]); if (mod[y][x]) dark++; }
+      lines.push(col);
+    }
+    var A = [1,0,1,1,1,0,1,0,0,0,0], B = [0,0,0,0,1,0,1,1,1,0,1];
+    lines.forEach(function (ln) {
+      var run = 1;
+      for (i = 1; i <= n; i++) {
+        if (i < n && ln[i] === ln[i - 1]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      for (i = 0; i + 11 <= n; i++) {
+        var a = true, b = true;
+        for (var t = 0; t < 11; t++) {
+          var v = ln[i + t] ? 1 : 0;
+          if (v !== A[t]) a = false;
+          if (v !== B[t]) b = false;
+        }
+        if (a) score += 40;
+        if (b) score += 40;
+      }
+    });
+    for (y = 0; y < n - 1; y++) {
+      for (x = 0; x < n - 1; x++) {
+        var c = mod[y][x];
+        if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) score += 3;
+      }
+    }
+    var total = n * n;
+    score += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+    return score;
+  }
+
+  function buildMatrix(codewords, ver) {
+    var size = ver * 4 + 17, mod = [], fn = [], x, y, i, j;
+    for (y = 0; y < size; y++) {
+      mod.push(new Array(size).fill(false));
+      fn.push(new Array(size).fill(false));
+    }
+    function setFn(px, py, dark) {
+      if (px < 0 || py < 0 || px >= size || py >= size) return;
+      mod[py][px] = dark; fn[py][px] = true;
+    }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(cx + dx, cy + dy, d !== 2 && d !== 4);
+      }
+    }
+    function align(cx, cy) {
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++)
+        setFn(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    function bit(v, n) { return ((v >>> n) & 1) !== 0; }
+
+    function formatBits(mask) {
+      var data = (0 << 3) | mask;                    // seviye M = 00
+      var rem = data;
+      for (var k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bits = ((data << 10) | rem) ^ 0x5412;
+      for (var a = 0; a <= 5; a++) setFn(8, a, bit(bits, a));
+      setFn(8, 7, bit(bits, 6));
+      setFn(8, 8, bit(bits, 7));
+      setFn(7, 8, bit(bits, 8));
+      for (var b = 9; b < 15; b++) setFn(14 - b, 8, bit(bits, b));
+      for (var c = 0; c < 8; c++) setFn(size - 1 - c, 8, bit(bits, c));
+      for (var d = 8; d < 15; d++) setFn(8, size - 15 + d, bit(bits, d));
+      setFn(8, size - 8, true);
+    }
+
+    // Zamanlama, bulucu ve hizalama desenleri
+    for (i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var ap = alignPositions(ver), na = ap.length;
+    for (i = 0; i < na; i++) for (j = 0; j < na; j++) {
+      if (!((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)))
+        align(ap[i], ap[j]);
+    }
+    formatBits(0);
+    if (ver >= 7) {
+      var rem = ver;
+      for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vbits = (ver << 12) | rem;
+      for (i = 0; i < 18; i++) {
+        var dark = bit(vbits, i), a = size - 11 + i % 3, b = Math.floor(i / 3);
+        setFn(a, b, dark); setFn(b, a, dark);
+      }
+    }
+
+    // Veri bitlerini zikzak yerleştir
+    var idx = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (j = 0; j < 2; j++) {
+          x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          y = upward ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < codewords.length * 8) {
+            mod[y][x] = bit(codewords[idx >>> 3], 7 - (idx & 7));
+            idx++;
+          }
+        }
+      }
+    }
+
+    function applyMask(m) {
+      for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) {
+        var inv;
+        switch (m) {
+          case 0: inv = (xx + yy) % 2 === 0; break;
+          case 1: inv = yy % 2 === 0; break;
+          case 2: inv = xx % 3 === 0; break;
+          case 3: inv = (xx + yy) % 3 === 0; break;
+          case 4: inv = (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0; break;
+          case 5: inv = xx * yy % 2 + xx * yy % 3 === 0; break;
+          case 6: inv = (xx * yy % 2 + xx * yy % 3) % 2 === 0; break;
+          default: inv = ((xx + yy) % 2 + xx * yy % 3) % 2 === 0;
+        }
+        if (!fn[yy][xx] && inv) mod[yy][xx] = !mod[yy][xx];
+      }
+    }
+
+    var best = 0, bestScore = Infinity;
+    for (var m = 0; m < 8; m++) {
+      applyMask(m); formatBits(m);
+      var s = penalty(mod);
+      if (s < bestScore) { bestScore = s; best = m; }
+      applyMask(m);                                  // geri al
+    }
+    applyMask(best); formatBits(best);
+    return mod;
+  }
+
+  function toBytes(text) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(text));
+    var s = unescape(encodeURIComponent(text)), out = [];
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i));
+    return out;
+  }
+
+  function encode(text) {
+    var bytes = toBytes(text), ver;
+    for (ver = 1; ver <= MAX_VER; ver++) {
+      var need = 4 + (ver < 10 ? 8 : 16) + bytes.length * 8;
+      if (need <= dataCodewords(ver) * 8) break;
+    }
+    if (ver > MAX_VER) throw new Error('QR verisi çok uzun');
+    return buildMatrix(addEccAndInterleave(encodeData(bytes, ver), ver), ver);
+  }
+
+  // SVG çıktısı (4 modül sessiz bölge dahil, beyaz zemin)
+  function toSvg(text, color) {
+    var m = encode(text), n = m.length, q = 4, d = '', x, y, s;
+    for (y = 0; y < n; y++) {
+      x = 0;
+      while (x < n) {
+        if (m[y][x]) {
+          s = x;
+          while (x < n && m[y][x]) x++;
+          d += 'M' + (s + q) + ',' + (y + q) + 'h' + (x - s) + 'v1h-' + (x - s) + 'z';
+        } else { x++; }
+      }
+    }
+    var t = n + 2 * q;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges" role="img" aria-label="Toplu taşıma QR kodu">' +
+      '<rect width="' + t + '" height="' + t + '" fill="#ffffff"/><path d="' + d + '" fill="' + (color || '#000000') + '"/></svg>';
+  }
+
+  return { encode: encode, toSvg: toSvg };
+})();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         YARDIMCILAR
+      ========================================================= */
+      var $ = function (id) { return document.getElementById(id); };
+
+      // 175000 -> "175.000"
+      function fmtInt(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+      // 17.5 -> "17,5" | 195 -> "195"
+      function fmtNum(n) {
+        var s = (Math.round(n * 10) / 10).toFixed(1);
+        if (s.slice(-2) === '.0') s = s.slice(0, -2);
+        return s.replace('.', ',');
+      }
+      function parseNum(v) {
+        var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
+        if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+        return parseFloat(s);
+      }
+
+      // Sayı sayaç animasyonu
+      function animateValue(el, to, fmtFn, dur) {
+        var from = (typeof el._v === 'number') ? el._v : 0;
+        cancelAnimationFrame(el._raf);
+        var start = performance.now();
+        function tick(t) {
+          var p = Math.min(1, (t - start) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          var v = from + (to - from) * e;
+          el._v = v;
+          el.textContent = fmtFn(v);
+          if (p < 1) { el._raf = requestAnimationFrame(tick); }
+          else { el._v = to; el.textContent = fmtFn(to); }
+        }
+        el._raf = requestAnimationFrame(tick);
+      }
+
+      /* =========================================================
+         TOAST
+      ========================================================= */
+      var toastTimer;
+      function showToast(msg, icon) {
+        $('toastText').textContent = msg;
+        $('toast').firstElementChild.textContent = icon || 'ℹ️';
+        $('toast').classList.remove('hidden-toast');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { $('toast').classList.add('hidden-toast'); }, 4200);
+      }
+
+      /* =========================================================
+         KONFETİ
+      ========================================================= */
+      function launchConfetti() {
+        var layer = $('confettiLayer');
+        var colors = ['#10b981', '#34d399', '#fbbf24', '#065f46', '#a7f3d0', '#f59e0b'];
+        for (var i = 0; i < 70; i++) {
+          var p = document.createElement('div');
+          p.className = 'confetti-piece';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.background = colors[Math.floor(Math.random() * colors.length)];
+          p.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+          p.style.animationDelay = (Math.random() * 0.6) + 's';
+          p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+          layer.appendChild(p);
+        }
+        setTimeout(function () { layer.innerHTML = ''; }, 5500);
+      }
+
+      /* =========================================================
+         GLOBAL DURUM
+      ========================================================= */
+      var TARGET_SAVING = 25;          // %100 doluluk için gereken tasarruf oranı (%)
+      var DISCOUNT = 15;               // Kazanılan indirim oranı (%)
+      var COUPON = 'YB-INDIRIM15';
+
+      var state = { carbon: 42.5, points: 1250 };
+
+      // credited: bu faturadan hesaba zaten yansıtılmış tasarruf miktarı (çift sayımı önler)
+      var bills = {
+        electric: { label: 'Elektrik', unit: 'kWh', color: '#059669', carbonFactor: 0.45, prev: 240, now: 195, credited: 45, bonusGiven: false },
+        water:    { label: 'Su',       unit: 'm³',  color: '#0ea5a4', carbonFactor: 0.35, prev: 20,  now: 17,  credited: 3,  bonusGiven: false },
+        gas:      { label: 'Doğalgaz', unit: 'm³',  color: '#d97706', carbonFactor: 2.0,  prev: 100, now: 90,  credited: 10, bonusGiven: false }
+      };
+
+      // Doluluk yüzdesi: tasarruf oranı / hedef tasarruf oranı
+      function percentFor(prev, now) {
+        if (prev <= 0 || now >= prev) return 0;
+        var savingPct = (prev - now) / prev * 100;
+        if (savingPct >= TARGET_SAVING) return 100;
+        return Math.min(99, Math.floor(savingPct / TARGET_SAVING * 100 + 1e-9));
+      }
+      function derive(b) {
+        b.goal = b.prev * (1 - TARGET_SAVING / 100);
+        b.percent = percentFor(b.prev, b.now);
+        b.left = Math.max(0, b.now - b.goal);
+        b.coupon = b.percent >= 100 ? COUPON : null;
+      }
+      Object.keys(bills).forEach(function (k) { derive(bills[k]); });
+
+      var currentTab = 'electric';
+
+      /* =========================================================
+         NAVBAR ROZETLERİ
+      ========================================================= */
+      $('carbonValue')._v = state.carbon;
+      $('pointsValue')._v = state.points;
+
+      function updateBadges(pulse) {
+        animateValue($('carbonValue'), state.carbon, function (v) { return v.toFixed(1); }, 1400);
+        animateValue($('pointsValue'), state.points, fmtInt, 1400);
+        if (pulse) {
+          ['carbonBadge', 'pointsBadge'].forEach(function (id) {
+            var el = $(id);
+            el.classList.remove('pulse-badge');
+            void el.offsetWidth;
+            el.classList.add('pulse-badge');
+            setTimeout(function () { el.classList.remove('pulse-badge'); }, 2300);
+          });
+        }
+      }
+
+      /* =========================================================
+         FATURA PANELİ (SEKME + HALKA)
+      ========================================================= */
+      var CIRC = 2 * Math.PI * 90;
+      var ring = $('ringProgress');
+      ring.setAttribute('stroke-dasharray', CIRC.toFixed(2));
+
+      function billMessage(b) {
+        if (b.percent >= 100) {
+          return '🎉 Hedef tamamlandı! Bir sonraki faturanda %' + DISCOUNT + ' indirim kazandın.';
+        }
+        return '%' + b.percent + ' Doldu — Bir sonraki faturada %' + DISCOUNT + ' indirim için son ' + fmtNum(b.left) + ' ' + b.unit + ' tasarruf kaldı!';
+      }
+
+      function renderBill(key) {
+        var b = bills[key];
+        var done = b.percent >= 100;
+
+        ring.setAttribute('stroke', done ? '#10b981' : b.color);
+        ring.style.strokeDashoffset = (CIRC * (1 - b.percent / 100)).toFixed(2);
+        animateValue($('ringPercent'), b.percent, function (v) { return '%' + Math.round(v); }, 1200);
+
+        var badge = $('ringBadge');
+        if (done) {
+          badge.textContent = '✓ %' + DISCOUNT + ' İndirim Kazanıldı';
+          badge.className = 'mt-2 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full px-3 py-1';
+        } else {
+          badge.textContent = '%' + DISCOUNT + ' İndirim Hedefi';
+          badge.className = 'mt-2 text-xs font-bold bg-amber-100 text-amber-700 rounded-full px-3 py-1';
+        }
+
+        $('billMessage').textContent = billMessage(b);
+        $('statPrev').textContent = fmtNum(b.prev) + ' ' + b.unit;
+        $('statNow').textContent = fmtNum(b.now) + ' ' + b.unit;
+        $('statGoal').textContent = '≤ ' + fmtNum(b.goal) + ' ' + b.unit;
+
+        var box = $('couponBox');
+        if (b.coupon) {
+          $('couponCode').textContent = b.coupon;
+          box.classList.remove('hidden');
+          box.classList.remove('fade-in'); void box.offsetWidth; box.classList.add('fade-in');
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+
+      function setTab(key) {
+        currentTab = key;
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === key;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition ' +
+            (active ? 'bg-emerald900 text-white shadow' : 'text-emerald-700 hover:bg-mint100');
+        });
+        renderBill(key);
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setTab(btn.getAttribute('data-tab')); });
+      });
+
+      // Kupon kopyalama
+      $('copyCouponBtn').addEventListener('click', function () {
+        var code = $('couponCode').textContent;
+        function done() { showToast('Kupon kodu kopyalandı: ' + code, '📋'); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, fallback);
+        } else { fallback(); }
+      });
+
+      /* =========================================================
+         FATURA ANALİZ MODALI
+      ========================================================= */
+      var modal = $('analysisModal');
+      var busy = false;           // OCR animasyonu sırasında kapatmayı engeller
+      var modalType = 'electric';
+      var pending = null;         // Analiz sonucu (panele uygulanana kadar bekler)
+
+      var demoValues = {
+        electric: { prev: 240, now: 170 },
+        water:    { prev: 20,  now: 14 },
+        gas:      { prev: 100, now: 72 }
+      };
+
+      function showView(name) {
+        ['viewForm', 'viewLoading', 'viewResult'].forEach(function (id) {
+          $(id).classList.toggle('hidden', id !== name);
+        });
+      }
+
+      function setModalType(type) {
+        modalType = type;
+        document.querySelectorAll('.type-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-type') === type;
+          btn.className = 'type-btn rounded-xl py-3 text-sm font-semibold border transition ' +
+            (active ? 'bg-emerald900 text-white border-emerald900 shadow' : 'bg-mint50 text-emerald-700 border-mint200 hover:bg-mint100');
+        });
+        document.querySelectorAll('.unit-label').forEach(function (el) { el.textContent = bills[type].unit; });
+        hideError();
+      }
+      document.querySelectorAll('.type-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setModalType(btn.getAttribute('data-type')); });
+      });
+
+      function showError(msg) { var e = $('formError'); e.textContent = msg; e.classList.remove('hidden'); }
+      function hideError() { $('formError').classList.add('hidden'); }
+
+      function openModal() {
+        $('inPrev').value = '';
+        $('inNow').value = '';
+        setModalType(currentTab);
+        showView('viewForm');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        setTimeout(function () { $('inPrev').focus(); }, 80);
+      }
+      function closeAnalysisModal(force) {
+        if (busy && !force) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      $('uploadBtn').addEventListener('click', openModal);
+      $('modalCloseX').addEventListener('click', function () { closeAnalysisModal(false); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeAnalysisModal(false); });
+
+      // Demo doldurma
+      $('demoFillBtn').addEventListener('click', function () {
+        var d = demoValues[modalType];
+        $('inPrev').value = d.prev;
+        $('inNow').value = d.now;
+        hideError();
+        [$('inPrev'), $('inNow')].forEach(function (inp) {
+          var wrap = inp.parentElement;
+          wrap.classList.remove('flash-field'); void wrap.offsetWidth; wrap.classList.add('flash-field');
+        });
+      });
+
+      // Enter ile analiz
+      [$('inPrev'), $('inNow')].forEach(function (inp) {
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('analyzeBtn').click(); });
+        inp.addEventListener('input', hideError);
+      });
+
+      // ---- Analiz Et ----
+      $('analyzeBtn').addEventListener('click', function () {
+        var prev = parseNum($('inPrev').value);
+        var now = parseNum($('inNow').value);
+
+        if (isNaN(prev) || isNaN(now)) {
+          showError('Lütfen her iki tüketim değerini de sayı olarak girin (örn. 240 veya 17,5).');
+          return;
+        }
+        if (prev <= 0) {
+          showError('Geçen ay tüketimi sıfırdan büyük olmalıdır.');
+          return;
+        }
+
+        busy = true;
+        showView('viewLoading');
+
+        // İlerleme çubuğu + değişen alt metinler (toplam 1,5 sn)
+        var bar = $('ocrBar');
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetWidth;
+        bar.style.transition = 'width 1.5s linear';
+        bar.style.width = '100%';
+        $('ocrSub').textContent = 'Tüketim değerleri okunuyor…';
+        setTimeout(function () { $('ocrSub').textContent = 'Dönemler karşılaştırılıyor…'; }, 500);
+        setTimeout(function () { $('ocrSub').textContent = 'Tasarruf ve karbon etkisi hesaplanıyor…'; }, 1000);
+
+        setTimeout(function () {
+          busy = false;
+          pending = computeResult(modalType, prev, now);
+          renderResult(pending);
+          showView('viewResult');
+        }, 1500);
+      });
+
+      // ---- Hesaplama ----
+      function computeResult(type, prev, now) {
+        var b = bills[type];
+        var saved = prev - now;
+
+        if (saved <= 0) {
+          return { ok: false, type: type, prev: prev, now: now };
+        }
+
+        var savingPct = saved / prev * 100;
+        var percent = percentFor(prev, now);
+        var delta = Math.max(0, saved - b.credited);          // yalnızca yeni tasarruf ödüllendirilir
+        var carbon = delta * b.carbonFactor;                  // kg CO2
+        var reached = percent >= 100;
+        var bonus = (reached && !b.bonusGiven) ? 100 : 0;     // hedef tamamlama bonusu (bir kez)
+        var points = Math.round(carbon * 5) + bonus;          // 1 kg CO2 = 5 YP
+
+        return {
+          ok: true, type: type, prev: prev, now: now,
+          saved: saved, savingPct: savingPct, percent: percent,
+          oldPercent: b.percent, carbon: carbon, points: points,
+          bonus: bonus, reached: reached
+        };
+      }
+
+      // ---- Sonuç ekranı ----
+      function renderResult(r) {
+        var b = bills[r.type];
+        var v = $('viewResult');
+
+        if (!r.ok) {
+          v.innerHTML =
+            '<div class="text-center">' +
+              '<div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-3xl mb-3">⚠️</div>' +
+              '<h3 class="text-xl font-extrabold text-emerald900">Tasarruf Tespit Edilemedi</h3>' +
+              '<p class="text-sm text-slate-600 mt-2">Bu ayki ' + b.label.toLowerCase() + ' tüketimin (<b>' + fmtNum(r.now) + ' ' + b.unit + '</b>) geçen aydan (<b>' + fmtNum(r.prev) + ' ' + b.unit + '</b>) düşük değil.</p>' +
+              '<p class="text-sm text-slate-500 mt-2">Gelecek ay daha az tüketerek Yeşil Puan ve indirim kazanabilirsin. 🌱</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3 mt-6">' +
+              '<button id="retryBtn" class="bg-mint100 hover:bg-mint200 text-emerald900 font-bold rounded-xl py-3 transition">Tekrar Dene</button>' +
+              '<button id="resultCloseBtn" class="bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-xl py-3 transition">Kapat</button>' +
+            '</div>';
+          $('retryBtn').addEventListener('click', function () { showView('viewForm'); });
+          $('resultCloseBtn').addEventListener('click', function () { closeAnalysisModal(true); });
+          return;
+        }
+
+        var couponHtml = r.reached
+          ? '<div class="coupon-box mt-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald900 text-white p-4 text-center">' +
+              '<p class="font-extrabold">🎉 Tebrikler, hedef %100 doldu!</p>' +
+              '<p class="text-xs text-mint100 mt-1">Bir sonraki faturan için %' + DISCOUNT + ' indirim kuponun:</p>' +
+              '<p class="mt-2 inline-block font-mono font-extrabold tracking-widest text-lg bg-white/15 border-2 border-dashed border-white/60 rounded-xl px-4 py-2">' + COUPON + '</p>' +
+            '</div>'
+          : '<p class="mt-4 text-sm text-center text-emerald900 bg-mint50 border border-mint200 rounded-xl px-3 py-2.5">%' + DISCOUNT + ' indirim için son <b>' + fmtNum(Math.max(0, r.now - r.prev * (1 - TARGET_SAVING / 100))) + ' ' + b.unit + '</b> tasarruf kaldı.</p>';
+
+        v.innerHTML =
+          '<div class="text-center">' +
+            '<div class="w-16 h-16 mx-auto rounded-full bg-mint100 flex items-center justify-center text-3xl mb-3">✅</div>' +
+            '<h3 class="text-xl font-extrabold text-emerald900">Analiz Tamamlandı</h3>' +
+            '<p class="text-sm text-slate-600 mt-1">' + b.label + ' faturanda <b class="text-emerald-700">%' + fmtNum(r.savingPct) + '</b> tasarruf tespit edildi.</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-2 mt-5 text-center">' +
+            '<div class="bg-mint50 border border-mint200 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-slate-400">Tasarruf</p><p class="font-extrabold text-emerald900">' + fmtNum(r.saved) + ' ' + b.unit + '</p></div>' +
+            '<div class="bg-mint50 border border-mint200 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-slate-400">Karbon</p><p class="font-extrabold text-emerald900">+' + fmtNum(r.carbon) + ' kg</p></div>' +
+            '<div class="bg-emerald900 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-mint200">Yeşil Puan</p><p class="font-extrabold text-white">+' + fmtInt(r.points) + ' YP</p></div>' +
+          '</div>' +
+          (r.bonus ? '<p class="text-xs text-center text-amber-700 mt-2">⭐ Bu puanlara +' + r.bonus + ' YP hedef tamamlama bonusu dahildir.</p>' : '') +
+          '<div class="mt-5">' +
+            '<div class="flex justify-between text-xs font-semibold text-emerald-700 mb-1.5"><span>Hedef İlerlemesi</span><span>%' + r.oldPercent + ' → %' + r.percent + '</span></div>' +
+            '<div class="h-3 bg-mint100 rounded-full overflow-hidden"><div id="resBar" class="bar-anim h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-700" style="width:' + r.oldPercent + '%"></div></div>' +
+          '</div>' +
+          couponHtml +
+          '<button id="applyBtn" class="mt-5 w-full bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">Panele Uygula ve Dön</button>';
+
+        setTimeout(function () { var rb = $('resBar'); if (rb) rb.style.width = r.percent + '%'; }, 80);
+        $('applyBtn').addEventListener('click', function () { applyResult(r); });
+      }
+
+      // ---- Sonucu ana panele uygula ----
+      function applyResult(r) {
+        closeAnalysisModal(true);
+        setTab(r.type);                       // önce eski değerlerle sekmeyi göster
+
+        setTimeout(function () {              // sonra animasyonla yeni değerlere geç
+          var b = bills[r.type];
+          b.prev = r.prev;
+          b.now = r.now;
+          b.credited = Math.max(b.credited, r.saved);
+          if (r.bonus) b.bonusGiven = true;
+          derive(b);
+          renderBill(r.type);
+
+          state.carbon += r.carbon;
+          state.points += r.points;
+          updateBadges(true);
+
+          if (r.reached) {
+            setTimeout(function () {
+              launchConfetti();
+              showToast('Tebrikler! %' + DISCOUNT + ' indirim kuponun: ' + COUPON, '🎉');
+            }, 1100);
+          } else {
+            showToast('Analiz uygulandı: +' + fmtNum(r.carbon) + ' kg CO₂ ve +' + fmtInt(r.points) + ' YP kazandın.', '🌱');
+          }
+        }, 450);
+      }
+
+      /* =========================================================
+         ADIM MODÜLÜ
+      ========================================================= */
+      var GOAL = 200000;
+      var steps = 175000;
+      var STEP_INC = 10000;            // demo butonu başına eklenen adım
+      var STEP_CARBON = 0.0001;        // kg CO2 / adım (≈ 0,75 m x 133 g CO2/km otomobil)
+      var STEP_METERS = 0.75;          // ortalama adım uzunluğu (m)
+      var ticketBtn = $('ticketBtn');
+      var ticketReady = false;
+
+      // Sayaçlar başlangıç değerinden devam etsin
+      $('stepsNow')._v = steps;
+      $('stepCarbon')._v = steps * STEP_CARBON;
+      $('dailyAvg')._v = steps / 30;
+      $('stepKm')._v = steps * STEP_METERS / 1000;
+
+      function renderSteps() {
+        var reached = steps >= GOAL;
+        var pct = Math.min(100, steps / GOAL * 100);
+
+        animateValue($('stepsNow'), steps, fmtInt, 900);
+        animateValue($('stepCarbon'), steps * STEP_CARBON, fmtNum, 900);   // anlık karbon hesabı
+        animateValue($('dailyAvg'), steps / 30, fmtInt, 900);
+        animateValue($('stepKm'), steps * STEP_METERS / 1000, fmtInt, 900);
+        $('stepsBar').style.width = pct + '%';
+
+        var pctEl = $('stepsPct');
+        if (reached) {
+          pctEl.textContent = '%' + Math.round(steps / GOAL * 100);
+          pctEl.className = 'text-sm font-bold bg-emerald-600 text-white border border-emerald-600 rounded-full px-3 py-1';
+          $('stepsRemaining').textContent = steps === GOAL
+            ? '🎉 Tebrikler! Aylık hedefi tamamladın. Ücretsiz bileti oluşturabilirsin.'
+            : '🎉 Hedef aşıldı! Hedefin ' + fmtInt(steps - GOAL) + ' adım üzerindesin.';
+
+          ticketBtn.disabled = false;
+          ticketBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold rounded-2xl py-3.5 transition bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 cursor-pointer';
+          $('ticketHint').textContent = 'Hedef tamamlandı — biletin hazır!';
+          if (!ticketReady) {
+            ticketReady = true;
+            ticketBtn.classList.add('ready-pulse');
+            setTimeout(function () { ticketBtn.classList.remove('ready-pulse'); }, 3800);
+          }
+        } else {
+          pctEl.textContent = '%' + (Math.round(pct * 10) / 10).toString().replace('.', ',');
+          $('stepsRemaining').textContent = 'Hedefe ' + fmtInt(GOAL - steps) + ' adım kaldı. Biraz daha yürü!';
+        }
+      }
+
+      // "+1,0 kg CO₂" yüzen bildirimi
+      function floatNote(text) {
+        var card = $('carbonCard');
+        var s = document.createElement('span');
+        s.className = 'float-up absolute inset-x-0 mx-auto w-max -top-3 text-xs font-extrabold text-emerald-700 bg-white border border-emerald-200 rounded-full px-2.5 py-0.5 shadow pointer-events-none whitespace-nowrap';
+        s.textContent = text;
+        card.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
+      }
+
+      $('addStepsBtn').addEventListener('click', function () {
+        var wasReached = steps >= GOAL;
+        steps += STEP_INC;
+
+        var gainedKg = STEP_INC * STEP_CARBON;            // bu adımların önlediği karbon
+        var gainedYp = Math.round(gainedKg * 5);          // 1 kg CO2 = 5 YP (fatura modülüyle aynı)
+        state.carbon += gainedKg;
+        state.points += gainedYp;
+        updateBadges(true);
+
+        renderSteps();
+        floatNote('+' + fmtNum(gainedKg) + ' kg CO₂');
+
+        if (!wasReached && steps >= GOAL) {
+          launchConfetti();
+          showToast('Aylık adım hedefi tamamlandı! Ücretsiz toplu taşıma biniş hakkın hazır.', '🎉');
+        } else {
+          showToast('+' + fmtInt(STEP_INC) + ' adım · ' + fmtNum(gainedKg) + ' kg CO₂ engellendi · +' + gainedYp + ' YP', '🚶');
+        }
+      });
+
+      /* =========================================================
+         BİLET MODALI (QR + 60 SN GERİ SAYIM)
+      ========================================================= */
+      var TICKET_TTL = 60;             // saniye
+      var ticketId = null;             // bu biniş hakkına ait sabit bilet no
+      var ticketTimer = null;
+      var ticketEnd = 0;
+
+      function randomCode() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+        for (var i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return 'YB-' + out.slice(0, 4) + '-' + out.slice(4);
+      }
+      function randomToken() { return String(Math.floor(100000 + Math.random() * 900000)); }
+
+      function setTicketStatus(active) {
+        if (active) {
+          $('ticketStatus').className = 'inline-flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full px-4 py-2 text-sm font-bold';
+          $('statusDot').className = 'live-dot w-2.5 h-2.5 rounded-full bg-emerald-500';
+          $('statusText').textContent = '1 Ücretsiz Toplu Taşıma Biniş Hakkı Aktif';
+        } else {
+          $('ticketStatus').className = 'inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-full px-4 py-2 text-sm font-bold';
+          $('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+          $('statusText').textContent = 'QR süresi doldu · Biniş hakkın saklı';
+        }
+      }
+
+      function paintCountdown() {
+        var ms = Math.max(0, ticketEnd - Date.now());
+        var s = Math.ceil(ms / 1000);
+        var num = $('countNum'), bar = $('countBar');
+        num.textContent = s;
+        bar.style.width = (ms / (TICKET_TTL * 1000) * 100) + '%';
+        num.className = 'inline-block text-4xl font-extrabold tabular-nums ' +
+          (s > 20 ? 'text-emerald900' : (s > 10 ? 'text-amber-600' : 'text-red-600 urgent'));
+        bar.className = 'h-full rounded-full ' + (s > 20 ? 'bg-emerald-500' : (s > 10 ? 'bg-amber-500' : 'bg-red-500'));
+        if (ms <= 0) expireQR();
+      }
+
+      function startCountdown() {
+        clearInterval(ticketTimer);
+        ticketEnd = Date.now() + TICKET_TTL * 1000;
+        paintCountdown();
+        ticketTimer = setInterval(paintCountdown, 200);
+      }
+
+      function expireQR() {
+        clearInterval(ticketTimer);
+        $('qrExpired').classList.remove('hidden');
+        $('qrExpired').classList.add('flex');
+        $('refreshQrBtn').classList.remove('hidden');
+        setTicketStatus(false);
+      }
+
+      function issueQR() {
+        var payload = 'YB:BINIS:' + ticketId + ':' + randomToken();
+        try {
+          $('qrHolder').innerHTML = QR.toSvg(payload, '#064e3b');
+        } catch (err) {
+          $('qrHolder').innerHTML = '<p class="p-6 text-sm text-red-600">QR kod oluşturulamadı.</p>';
+        }
+        $('ticketCode').textContent = ticketId;
+        $('qrExpired').classList.add('hidden');
+        $('qrExpired').classList.remove('flex');
+        $('refreshQrBtn').classList.add('hidden');
+        setTicketStatus(true);
+        startCountdown();
+      }
+
+      function openTicketModal() {
+        if (!ticketId) ticketId = randomCode();
+        issueQR();
+        $('ticketModal').classList.remove('hidden');
+        $('ticketModal').classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+      function closeTicketModal() {
+        clearInterval(ticketTimer);
+        $('ticketModal').classList.add('hidden');
+        $('ticketModal').classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      ticketBtn.addEventListener('click', function () {
+        if (ticketBtn.disabled) return;
+        openTicketModal();
+      });
+      $('refreshQrBtn').addEventListener('click', issueQR);
+      $('closeModal').addEventListener('click', closeTicketModal);
+      $('ticketCloseX').addEventListener('click', closeTicketModal);
+      $('ticketModal').addEventListener('click', function (e) { if (e.target === this) closeTicketModal(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeTicketModal();
+          closeAnalysisModal(false);
+        }
+      });
+
+      /* =========================================================
+         BAŞLANGIÇ
+      ========================================================= */
+      setTab('electric');
+      setTimeout(renderSteps, 150);
+    })();
+  </script>
+</body>
+</html>
