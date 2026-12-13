@@ -39,7 +39,7 @@ class KocIstegi(BaseModel):
 @app.post("/fatura-oku")
 async def fatura_oku(file: UploadFile = File(...)):
     image_bytes = await file.read()
-    fatura_hash = hashlib.sha256(img_bytes).hexdigest()
+    fatura_hash = hashlib.sha256(image_bytes).hexdigest()
     if fatura_hash in kullanilan_gorsel_hashleri:
         return {"hata": "Bu fatura görseli daha önce analiz edildi! Aynı faturayla tekrar puan kazanılamaz."}
     kullanilan_gorsel_hashleri.add(fatura_hash)
