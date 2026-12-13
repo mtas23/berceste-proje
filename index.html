@@ -1924,7 +1924,22 @@ var QR = (function () {
           showToast('Hoş geldin ' + ad + '! Sürdürülebilir cüzdanın hazır.', '🌿');
         }
       });
+      var logoutBtn = $('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      var form = $('welcomeForm');
+      if (form) form.reset();
 
+      var statusBox = $('welcomeStatusBox');
+      if (statusBox) {
+        statusBox.classList.add('hidden');
+        statusBox.innerHTML = '';
+      }
+
+      var overlay = $('welcomeOverlay');
+      if (overlay) overlay.classList.remove('hidden');
+    });
+  }
       /* =========================================================
          YEŞİL PUAN HARCAMA & ETKİ MARKETİ
       ========================================================= */
