@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 import hashlib
 import json
 from fastapi import FastAPI, File, UploadFile
@@ -17,7 +20,7 @@ app.add_middleware(
 )
 
 # BURAYA GEMINI API ANAHTARINI YAZ
-os.getenv("GEMINI_API_KEY")
+API_KEY = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=API_KEY)
 kullanilan_gorsel_hashleri = set()
 kullanilan_fis_kodlari = set()
