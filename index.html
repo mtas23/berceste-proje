@@ -3,1706 +3,1980 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Genç YeşilBakiye | Çocuk & Genç Doğa Dünyası</title>
+  <title>YeşilBakiye | Sürdürülebilir Yaşamın Dijital Cüzdanı</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍃</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald900: '#064e3b',
+            emerald800: '#065f46',
+            mint50: '#f0fbf5',
+            mint100: '#dcf5e7',
+            mint200: '#bde9d1',
+            mint300: '#8fd8b3'
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-mint: #e8f8f0;
-      --bg-cream: #fbf7ee;
-      --card: #ffffff;
-      --green-dark: #0f7648;
-      --green-main: #10b981;
-      --pink: #ec4899;
-      --blue: #0ea5e9;
-      --text: #183226;
-      --muted: #5c766a;
-      --border: #bfe8d3;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(180deg, var(--bg-mint) 0%, var(--bg-cream) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 64px;
-    }
-
-    .topbar {
-      background: #ffffff;
-      border-bottom: 2px solid var(--border);
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--green-dark);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .yp-pill {
-      background: #ecfdf5;
-      border: 2px solid #6ee7b7;
-      color: #065f46;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
-    .level-pill {
-      background: #fef3c7;
-      border: 2px solid #fbbf24;
-      color: #92400e;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
-    .mini-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #eefbf3;
-      border: 2px solid var(--green-main);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .btn-avatar {
-      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #0284c7;
-    }
-
-    .btn-avatar:active { transform: translateY(2px); box-shadow: 0 1px 0 #0284c7; }
-
-    .welcome-screen {
-      max-width: 980px;
-      margin: 22px auto;
-      padding: 24px 20px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 2px solid var(--border);
-      border-radius: 28px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 26px rgba(15, 118, 72, 0.06);
-    }
-
-    .welcome-tag {
-      background: #dcfce7;
-      color: var(--green-dark);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    .welcome-screen h1 {
-      font-size: 2.2rem;
-      color: var(--green-dark);
-      font-weight: 900;
-      line-height: 1.15;
-    }
-
-    .welcome-screen h1 .isim-vurgusu { color: var(--pink); }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .co2-badge {
-      background: #ffffff;
-      border: 2.5px solid #86efac;
-      border-radius: 999px;
-      padding: 9px 20px;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--green-dark);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
-    }
-
-    .co2-badge span { color: #059669; font-size: 1.1rem; }
-
-    .scroll-hint {
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .main-grid {
-      max-width: 980px;
-      margin: 12px auto 0;
-      padding: 0 18px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 10px 24px rgba(24, 50, 38, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .panel-title {
-      font-weight: 800;
-      color: #1f3d5a;
-      font-size: 1.08rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .panel-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-top: -6px;
-    }
-
-    .orbit-banner {
-      border-radius: 18px;
-      background: radial-gradient(circle, #eefbf3 0%, #dcefe5 100%);
-      border: 1.5px solid #cdebd9;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .orbit-stage {
-      position: relative;
-      width: 196px;
-      height: 196px;
-      display: grid;
-      place-items: center;
-    }
-
-    .orbit-avatar {
-      position: absolute;
-      width: 50px;
-      height: 58px;
-      top: 50%;
-      left: 50%;
-      margin-left: -25px;
-      margin-top: -29px;
-      pointer-events: none;
-      transition: transform 0.35s ease;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
-    }
-
-    .monthly-goal-box {
-      background: #effaf4;
-      border: 1.5px solid #bbf7d0;
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .goal-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #3b6952;
-      letter-spacing: 0.04em;
-    }
-
-    .goal-select {
-      border: 1.5px solid #86efac;
-      background: #ffffff;
-      color: var(--green-dark);
-      border-radius: 9px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .goal-numbers-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .goal-main-num {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #0f291e;
-    }
-
-    .goal-main-num span {
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .pct-pill {
-      background: #d1fae5;
-      color: #047857;
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-weight: 900;
-      font-size: 0.92rem;
-    }
-
-    .progress-track {
-      height: 12px;
-      background: #dcfce7;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #16a34a, #22c55e);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .scale-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .remaining-text {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #2f5744;
-    }
-
-    .mini-cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .mini-cards-3 { grid-template-columns: 1fr; }
-    }
-
-    .mini-stat-card {
-      background: #f4fbf7;
-      border: 1.5px solid #d5efe0;
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .mini-stat-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-
-    .mini-stat-val {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: #0f291e;
-    }
-
-    .mini-stat-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .seri-avatar-frame {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #dcfce7;
-      border: 2px solid #22c55e;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .sensor-pill {
-      background: #f1f8f4;
-      border: 1.5px solid #cdebd9;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      color: #2f5744;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #94a3b8;
-      display: inline-block;
-    }
-
-    .dot.active {
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-    }
-
-    .action-btn {
-      width: 100%;
-      border: none;
-      border-radius: 15px;
-      padding: 13px 15px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.94rem;
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.3;
-      transition: transform 0.12s ease;
-    }
-
-    .action-btn:active { transform: scale(0.98); }
-
-    .btn-sensor {
-      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-      box-shadow: 0 4px 0 #0284c7;
-    }
-
-    .health-box {
-      border: 2px dashed #93c5fd;
-      background: #f0f9ff;
-      border-radius: 15px;
-      padding: 11px;
-      text-align: center;
-      cursor: pointer;
-      color: #0369a1;
-      font-weight: 700;
-      font-size: 0.86rem;
-      display: block;
-    }
-
-    .health-box:hover { background: #e0f2fe; }
-
-    details.shortcut-info {
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      color: #475569;
-    }
-
-    details.shortcut-info summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: #334155;
-    }
-
-    details.shortcut-info p {
-      margin-top: 8px;
-      line-height: 1.45;
-    }
-
-    /* Lunapark Bileti Ödül Alanı */
-    .ticket-reward-box {
-      border-top: 1.5px solid #e2ece6;
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-lunapark {
-      width: 100%;
-      border-radius: 15px;
-      padding: 13px 16px;
-      font-weight: 900;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1.5px solid #d1d5db;
-      background: #e5e7eb;
-      color: #6b7280;
-      cursor: not-allowed;
-      transition: all 0.2s ease;
-    }
-
-    .btn-lunapark.unlocked {
-      background: linear-gradient(135deg, #ec4899, #f59e0b);
-      border-color: #db2777;
-      color: #ffffff;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #be185d;
-    }
-
-    .btn-lunapark.unlocked:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #be185d;
-    }
-
-    .ticket-status-note {
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .lunapark-pass {
-      background: linear-gradient(135deg, #fff1f2 0%, #fefce8 55%, #ecfdf5 100%);
-      border: 2.5px dashed #ec4899;
-      border-radius: 18px;
-      padding: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .lunapark-pass.visible {
-      display: flex;
-    }
-
-    .pass-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 900;
-      color: #be185d;
-      font-size: 0.92rem;
-    }
-
-    .pass-code {
-      background: #ffffff;
-      border: 1.5px solid #f9a8d4;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: monospace;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #183226;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .check-item {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: #f6fcf9;
-      border: 1.5px solid #d1fae5;
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 0.87rem;
-      font-weight: 700;
-    }
-
-    .check-item.done {
-      background: #dcfce7;
-      border-color: #34d399;
-      color: #065f46;
-    }
-
-    .check-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .check-req {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .verify-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .verify-input {
-      flex: 1;
-      min-width: 110px;
-      padding: 6px 9px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .verify-btn {
-      background: #10b981;
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .verify-btn:disabled {
-      background: #cbd5e1;
-      color: #64748b;
-      cursor: not-allowed;
-    }
-
-    .pts-tag {
-      background: #ffffff;
-      color: #059669;
-      border: 1px solid #a7f3d0;
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .badges-panel {
-      max-width: 980px;
-      margin: 20px auto 0;
-      padding: 0 18px;
-    }
-
-    .badges-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 760px) {
-      .badges-row { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .badge-card {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-      opacity: 0.58;
-    }
-
-    .badge-card.unlocked {
-      background: #fffbeb;
-      border-color: #fbbf24;
-      opacity: 1;
-    }
-
-    .badge-card .b-icon { font-size: 1.6rem; }
-    .badge-card .b-name { font-weight: 800; font-size: 0.88rem; margin-top: 4px; color: #1e293b; }
-    .badge-card .b-req { font-size: 0.76rem; color: var(--muted); margin-top: 2px; font-weight: 700; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 31, 25, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: #fffdf9;
-      border: 3px solid var(--border);
-      border-radius: 26px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h2 {
-      color: var(--green-dark);
-      font-size: 1.35rem;
-      font-weight: 900;
-    }
-
-    .btn-close {
-      background: #f1f5f9;
-      color: #334155;
-      border: none;
-      border-radius: 999px;
-      width: 36px;
-      height: 36px;
-      font-weight: 900;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .wardrobe-grid {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 640px) {
-      .wardrobe-grid { grid-template-columns: 1fr; }
-    }
-
-    .preview-box {
-      background: linear-gradient(180deg, #e8f8f0, #fff7ed);
-      border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .option-group { margin-bottom: 14px; }
-
-    .option-group h3 {
-      font-size: 0.95rem;
-      color: #1f3d5a;
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip-btn {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      color: #1e293b;
-      border-radius: 14px;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .chip-btn.active {
-      background: #dcfce7;
-      border-color: #10b981;
-      color: #065f46;
-    }
-
-    .chip-btn.locked {
-      background: #f1f5f9;
-      border-style: dashed;
-      color: #64748b;
-    }
-
-    .btn-save-look {
-      width: 100%;
-      margin-top: 8px;
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 13px;
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #047857;
-    }
-
-    .footer-tools {
-      max-width: 980px;
-      margin: 20px auto 0;
-      padding: 0 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .test-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .test-btn {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: #1e293b;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-ghost {
-      background: #ffffff;
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f7648;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.25s ease;
-      z-index: 80;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
+    html { scroll-behavior: smooth; }
+    body { background: linear-gradient(180deg, #f0fbf5 0%, #ffffff 45%, #f0fbf5 100%); }
+    .ring-anim { transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1), stroke .5s ease; }
+    .bar-anim { transition: width 1s cubic-bezier(.4,0,.2,1); }
+    .fade-in { animation: fadeIn .5s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(6,78,59,.35); }
+    .toast { transition: opacity .3s ease, transform .3s ease; }
+    .toast.hidden-toast { opacity: 0; transform: translateY(20px); pointer-events: none; }
+
+    /* OCR tarama animasyonu */
+    @keyframes scanLine { 0% { top: 0; } 50% { top: calc(100% - 3px); } 100% { top: 0; } }
+    .scan-line { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #10b981, transparent); box-shadow: 0 0 14px 3px rgba(16,185,129,.55); animation: scanLine 1.5s ease-in-out infinite; }
+    @keyframes loadBar { from { width: 0%; } to { width: 100%; } }
+    .load-bar { animation: loadBar 1.5s linear forwards; }
+
+    /* Rozet vurgusu */
+    @keyframes badgePulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.7); transform: scale(1); } 40% { transform: scale(1.08); } 100% { box-shadow: 0 0 0 16px rgba(16,185,129,0); transform: scale(1); } }
+    .pulse-badge { animation: badgePulse 1.1s ease-out 2; }
+
+    /* Form alanı vurgusu */
+    @keyframes flashField { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); } 100% { box-shadow: 0 0 0 10px rgba(16,185,129,0); } }
+    .flash-field { animation: flashField .8s ease-out; }
+
+    /* Konfeti */
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+    .confetti-piece { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall linear forwards; }
+
+    .coupon-box { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.0) 0 10px, rgba(255,255,255,.12) 10px 20px); }
+
+    /* Adım modülü & bilet */
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(10px) scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(1.05); } }
+    .float-up { animation: floatUp 1.6s ease-out forwards; }
+    @keyframes readyPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.65); } 100% { box-shadow: 0 0 0 18px rgba(16,185,129,0); } }
+    .ready-pulse { animation: readyPulse 1.2s ease-out 3; }
+    @keyframes liveDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+    .live-dot { animation: liveDot 1.2s ease-in-out infinite; }
+    @keyframes urgent { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .urgent { animation: urgent .6s ease-in-out infinite; }
+    .qr-wrap svg { display: block; width: 100%; height: 100%; border-radius: 12px; }
   </style>
 </head>
-<body>
-  <nav class="topbar">
-    <div class="brand">
-      <span>🌿</span>
-      <span>Genç YeşilBakiye</span>
-    </div>
-    <div class="top-actions">
-      <div class="yp-pill">★ Yeşil Puan: <span id="yesilPuanDeger">0</span> YP</div>
-      <div class="level-pill" id="seviyeRozeti">🌱 Filiz</div>
-      <div class="mini-avatar" id="ustAvatar"></div>
-      <button class="btn-avatar" id="avatarDuzenleAcBtn" type="button">👗 Avatarı Düzenle</button>
-    </div>
-  </nav>
+<body class="font-sans text-slate-700 antialiased">
 
-  <header class="welcome-screen" id="hosGeldinEkrani">
-    <span class="welcome-tag">✨ Genç YeşilBakiye Çocuk &amp; Genç Dünyası</span>
-    <div id="anaKarakter"></div>
-    <h1>Hoş geldin, <span class="isim-vurgusu" id="kullaniciAdi">Genç Dostum</span>!</h1>
-    <div class="hero-stats">
-      <div class="co2-badge">
-        🌱 Kurtardığın toplam CO₂: <span id="co2Degeri">0.00</span> kg
-      </div>
-      <div class="co2-badge">
-        🏅 Açılan Rozet: <span id="acikRozetSayisi">0</span> / 4
-      </div>
-    </div>
-    <p class="scroll-hint">Sürdürülebilir Ulaşım ve Doğrulamalı Günlük Görevlerle İlerle ↓</p>
-  </header>
-
-  <main class="main-grid">
-    <!-- Sol Sütun: Sürdürülebilir Ulaşım & Dünya Turu -->
-    <section class="panel">
-      <div class="panel-title">
-        <span>🚌 Sürdürülebilir Ulaşım &amp; Dünya Turu</span>
-      </div>
-      <p class="panel-sub">Yürü, hedefi doldur, lunapark bileti kazan.</p>
-
-      <div class="orbit-banner">
-        <div class="orbit-stage">
-          <svg viewBox="0 0 200 200" width="196" height="196">
-            <circle cx="100" cy="100" r="74" fill="none" stroke="#cbd5e1" stroke-width="12" />
-            <circle id="yesilYorunge"
-                    cx="100" cy="100" r="74"
-                    fill="none"
-                    stroke="#22c55e"
-                    stroke-width="12"
-                    stroke-linecap="round"
-                    stroke-dasharray="464.96"
-                    stroke-dashoffset="464.96"
-                    transform="rotate(-90 100 100)" />
-            <circle id="dunyaZemin" cx="100" cy="100" r="48" fill="#60a5fa" stroke="#ffffff" stroke-width="4" />
-            <path id="kita1" d="M74,84 Q88,70 103,82 Q98,100 79,98 Z" fill="#86efac" />
-            <path id="kita2" d="M106,97 Q124,91 128,109 Q115,123 102,113 Z" fill="#86efac" />
-            <path id="kita3" d="M80,113 Q92,109 96,124 Q84,127 78,119 Z" fill="#86efac" />
-          </svg>
-          <div class="orbit-avatar" id="dunyaAvatar"></div>
-        </div>
+  <!-- KARŞILAMA & YAŞ DOĞRULAMA EKRANI -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-[90] bg-emerald900/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden fade-in my-auto border border-mint200">
+      
+      <!-- Üst Banner -->
+      <div class="bg-gradient-to-br from-emerald900 via-emerald800 to-emerald-600 text-white px-6 py-6 text-center relative overflow-hidden">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-2xl mb-3 shadow-inner">🌿</div>
+        <h2 class="text-2xl font-extrabold tracking-tight">Yeşil<span class="text-mint300">Bakiye</span>'ye Hoş Geldin</h2>
+        <p class="text-xs text-mint100 mt-1">Sürdürülebilir cüzdanını oluşturmak için bilgilerini gir.</p>
       </div>
 
-      <div class="monthly-goal-box">
-        <div class="goal-top-row">
-          <span>AYLIK ADIM HEDEFİ</span>
-          <label>
-            Hedef:
-            <select class="goal-select" id="aylikHedefSec">
-              <option value="120000" selected>120.000 Adım</option>
-              <option value="150000">150.000 Adım</option>
-              <option value="200000">200.000 Adım</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="goal-numbers-row">
-          <div class="goal-main-num">
-            <span id="aylikAdimDeger" style="font-size: 1.45rem; color: #0f291e; font-weight: 900;">0</span>
-            <span>/ <span id="aylikHedefDeger">120.000</span> Adım</span>
+      <!-- Form -->
+      <form id="welcomeForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-emerald900 mb-1">Adınız</label>
+            <input id="userFirstName" type="text" required placeholder="Örn: Melike" class="w-full rounded-xl border border-mint200 bg-mint50 focus:bg-white focus:border-emerald-500 px-3.5 py-2.5 text-sm font-semibold text-emerald900 outline-none transition" />
           </div>
-          <div class="pct-pill" id="aylikYuzde">%0</div>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill" id="aylikBar"></div>
-        </div>
-
-        <div class="scale-ticks" id="olcekCubugu">
-          <span>0</span>
-          <span>30K</span>
-          <span>60K</span>
-          <span>90K</span>
-          <span>120K</span>
-        </div>
-
-        <div class="remaining-text" id="hedefKalanMetin">
-          Hedefe 120.000 adım kaldı. Biraz daha yürü!
-        </div>
-      </div>
-
-      <div class="mini-cards-3">
-        <div class="mini-stat-card">
-          <span style="font-size: 1.05rem;">🚶</span>
-          <span class="mini-stat-label">GÜNLÜK ORT.</span>
-          <span class="mini-stat-val" id="gunlukOrtDeger">~0</span>
-          <span class="mini-stat-sub">30 günlük ort.</span>
-        </div>
-
-        <div class="mini-stat-card">
-          <span style="font-size: 1.05rem;">🌍</span>
-          <span class="mini-stat-label">ÖNLENEN KARBON</span>
-          <span class="mini-stat-val" id="onlenenKarbonDeger">0,0 kg CO₂</span>
-          <span class="mini-stat-sub" id="yuruyusKmDeger">≈ 0,0 km yürüyüş</span>
-        </div>
-
-        <div class="mini-stat-card">
-          <div class="seri-avatar-frame" id="seriAvatar"></div>
-          <span class="mini-stat-label">SERİ</span>
-          <span class="mini-stat-val" id="seriGunDeger">0 gün</span>
-          <span class="mini-stat-sub">Avatar serisi</span>
-        </div>
-      </div>
-
-      <div class="sensor-pill">
-        <span class="dot" id="sensorDot"></span>
-        <span id="sensorDurumText">Henüz sensör / sağlık verisi bağlanmadı</span>
-      </div>
-
-      <button class="action-btn btn-sensor" id="sensorBaslatBtn" type="button">
-        📱 Telefon Hareket Sensörünü Başlat
-      </button>
-
-      <details class="shortcut-info">
-        <summary>🔗 iOS Kestirmeler / Android Health Connect (Otomatik Aktarım)</summary>
-        <p>
-          Sağlık veya Adımsayar uygulamasından adım sayını bu sayfanın adresine
-          <strong>?adim=120000</strong> parametresiyle göndererek otomatik eşitleyebilirsin.
-        </p>
-      </details>
-
-      <label class="health-box" for="healthDosyaInput">
-        📂 Apple Health (export.xml) ya da Google Fit (JSON/CSV) İçe Aktar
-        <input id="healthDosyaInput" type="file" accept=".xml,.json,.csv,.txt" hidden />
-      </label>
-
-      <!-- En Alt: Lunapark Bileti Oluştur Ödülü -->
-      <div class="ticket-reward-box">
-        <button class="btn-lunapark" id="lunaparkBiletBtn" type="button" disabled>
-          <span>🎡</span>
-          <span>Lunapark Bileti Oluştur</span>
-        </button>
-        <p class="ticket-status-note" id="lunaparkDurumNotu">
-          Bilet, aylık adım hedefi tamamlandığında aktifleşir.
-        </p>
-
-        <div class="lunapark-pass" id="lunaparkBiletKart">
-          <div class="pass-top">
-            <span>🎡 YEŞİLBAKİYE LUNAPARK BİLETİ</span>
-            <span>ÜCRETSİZ ÖDÜL</span>
+          <div>
+            <label class="block text-xs font-bold text-emerald900 mb-1">Soyadınız</label>
+            <input id="userLastName" type="text" required placeholder="Örn: Taşlı" class="w-full rounded-xl border border-mint200 bg-mint50 focus:bg-white focus:border-emerald-500 px-3.5 py-2.5 text-sm font-semibold text-emerald900 outline-none transition" />
           </div>
-          <div style="font-size: 0.84rem; font-weight: 800; color: #183226;" id="biletSahibiMetin"></div>
-          <div class="pass-code">
-            <span>Bilet Kodu: <strong id="biletKoduDeger"></strong></span>
-            <span>✓ Aktif</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sağ Sütun: Doğrulamalı Günlük Görevler -->
-    <section class="panel">
-      <div class="panel-title">
-        <span>✅ Doğrulamalı Günlük Görevler</span>
-        <span style="font-size: 0.85rem; color: #059669;" id="gorevSayaci">0 / 3 Tamamlandı</span>
-      </div>
-      <p class="panel-sub">Her görev yalnızca koşulu sağlandığında ölçülü Yeşil Puan (YP) verir.</p>
-      <div class="checklist" id="gunlukGorevListesi"></div>
-    </section>
-  </main>
-
-  <!-- Rozet Koleksiyonu -->
-  <section class="badges-panel">
-    <div class="panel">
-      <div class="panel-title">
-        <span>🏅 Doğa Rozetlerim</span>
-        <span style="font-size: 0.82rem; color: var(--muted);">Yeşil Puan ve adımla açılır</span>
-      </div>
-      <div class="badges-row" id="rozetListesi"></div>
-    </div>
-  </section>
-
-  <div class="footer-tools">
-    <div class="test-links">
-      <span>Hızlı Test:</span>
-      <button class="test-btn" id="testAdBtn" type="button">İsim: Nisa Test</button>
-      <button class="test-btn" id="testYariTurBtn" type="button">60.000 Adım (%50)</button>
-      <button class="test-btn" id="testTamTurBtn" type="button">120.000 Adım (%100)</button>
-    </div>
-    <button class="btn-ghost" id="sifirlaBtn" type="button">İlerlemeyi Sıfırla</button>
-  </div>
-
-  <!-- Avatar & Kıyafet Dolabı -->
-  <div class="modal-backdrop" id="avatarModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2>👗 Avatar &amp; Kıyafet Dolabı</h2>
-        <button class="btn-close" id="avatarKapatBtn" type="button">✕</button>
-      </div>
-
-      <div class="wardrobe-grid">
-        <div class="preview-box">
-          <div id="modalKarakterOnizleme"></div>
-          <p style="margin-top: 8px; font-weight: 800; color: var(--green-dark); font-size: 0.92rem;" id="kombinOzeti"></p>
         </div>
 
         <div>
-          <div class="option-group">
-            <h3>1. Karakter Çeşidini Seç</h3>
-            <div class="chip-row" id="karakterSecenekleri"></div>
-          </div>
+          <label class="block text-xs font-bold text-emerald900 mb-1">Doğum Tarihiniz</label>
+          <input id="userBirthDate" type="date" required class="w-full rounded-xl border border-mint200 bg-mint50 focus:bg-white focus:border-emerald-500 px-3.5 py-2.5 text-sm font-semibold text-emerald900 outline-none transition" />
+          <p class="text-[11px] text-slate-400 mt-1">Yaş grubunuza uygun sürdürülebilirlik deneyimi için gereklidir.</p>
+        </div>
 
-          <div class="option-group">
-            <h3>2. Kıyafetini Seç (YP ile Açılan Özel Parçalar Var)</h3>
-            <div class="chip-row" id="kiyafetSecenekleri"></div>
-          </div>
+        <!-- T.C. Vatandaşlığı & KVKK Onayı -->
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-mint50 border border-mint200 cursor-pointer">
+          <input id="tcKvkkCheck" type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-700 rounded cursor-pointer" />
+          <span class="text-xs text-slate-600 leading-snug">
+            <b>T.C. Vatandaşı</b> olduğumu beyan ederim. KVKK kapsamında T.C. Kimlik Numaram saklanmadan yalnızca yaş grubu yönlendirmesi yapılmasını onaylıyorum.
+          </span>
+        </label>
 
-          <div class="option-group">
-            <h3>3. Şapka Seç</h3>
-            <div class="chip-row" id="sapkaSecenekleri"></div>
-          </div>
+        <!-- Uyarı / Yönlendirme Mesaj Alanı -->
+        <div id="welcomeStatusBox" class="hidden rounded-xl p-3 text-xs font-semibold text-center"></div>
 
-          <div class="option-group">
-            <h3>4. Aksesuar Seç</h3>
-            <div class="chip-row" id="aksesuarSecenekleri"></div>
-          </div>
+        <button type="submit" class="w-full bg-emerald900 hover:bg-emerald800 active:scale-[.99] text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition text-sm">
+          Devam Et ve Cüzdanı Aç →
+        </button>
 
-          <button class="btn-save-look" id="avatarKaydetBtn" type="button">
-            ✨ Kombinimi Kaydet
+        <div class="pt-1 text-center">
+          <span class="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+            🔒 e-Devlet Kapısı OAuth 2.0 Uyumlu · KVKK Güvenceli
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-mint200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald900 text-mint200 shadow-md">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-emerald900">Yeşil<span class="text-emerald-500">Bakiye</span></span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <div id="carbonBadge" class="flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full pl-2 pr-3 sm:pr-4 py-1.5 font-semibold">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 1 0 6 13a4 4 0 0 0 .5 8h11"/></svg>
+          </span>
+          <span><span class="hidden sm:inline text-emerald-700 font-medium">Engellenen Karbon:</span> <span id="carbonValue">42.5</span> kg CO<sub>2</sub></span>
+        </div>
+        <div id="pointsBadge" class="flex items-center gap-2 bg-emerald900 text-white rounded-full pl-2 pr-3 sm:pr-4 py-1.5 font-semibold shadow">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-amber-300 text-emerald900">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </span>
+          <span><span class="hidden sm:inline text-mint200 font-medium">Yeşil Puan:</span> <span id="pointsValue">1.250</span> YP</span>
+        </div>
+        <button type="button" id="logoutBtn" title="Kullanıcı / Yaş Değiştir" class="ml-2 text-xs bg-mint100 hover:bg-mint200 text-emerald900 font-bold px-2.5 py-1.5 rounded-xl transition">
+  🔄 Değiştir
+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-4 fade-in">
+    <div class="rounded-3xl bg-gradient-to-br from-emerald900 via-emerald800 to-emerald-600 text-white px-6 sm:px-10 py-8 sm:py-10 shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10"></div>
+      <div class="absolute right-24 -bottom-16 w-44 h-44 rounded-full bg-white/5"></div>
+      <p class="text-mint200 text-sm font-semibold uppercase tracking-widest mb-2">Hoş geldin, Yeşil Kahraman 🌱</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight max-w-2xl">Her tasarruf, her adım ve her geri dönüşüm cüzdanına <span class="text-mint300">yeşil bakiye</span> olarak yansır.</h1>
+      <p class="mt-3 text-mint100/90 max-w-2xl text-sm sm:text-base">Faturalarını düşür, yürüyerek puan topla, ambalajlarını geri dönüştür ve kazanımlarını ödüle çevir.</p>
+    </div>
+  </section>
+
+  <!-- ANA PANELLER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- SOL PANEL: FATURA -->
+    <section class="bg-white rounded-3xl border border-mint200 shadow-sm p-5 sm:p-7 fade-in">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-xl bg-mint100 text-emerald-700 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+        </span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-emerald900">Fatura Tasarruf &amp; İndirim</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Tasarruf hedefini tamamla, sonraki faturada indirim kazan.</p>
+        </div>
+      </div>
+
+      <!-- Sekmeler -->
+      <div id="billTabs" class="grid grid-cols-3 gap-1.5 p-1.5 bg-mint50 border border-mint200 rounded-2xl mb-6" role="tablist">
+        <button data-tab="electric" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>⚡</span><span>Elektrik</span>
+        </button>
+        <button data-tab="water" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>💧</span><span>Su</span>
+        </button>
+        <button data-tab="gas" role="tab" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span>🔥</span><span>Doğalgaz</span>
+        </button>
+      </div>
+
+      <!-- Dairesel Gösterge -->
+      <div class="flex flex-col items-center">
+        <div class="relative w-60 h-60 sm:w-72 sm:h-72">
+          <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90">
+            <circle cx="110" cy="110" r="90" fill="none" stroke="#dcf5e7" stroke-width="18"></circle>
+            <circle id="ringProgress" cx="110" cy="110" r="90" fill="none" stroke="#059669" stroke-width="18" stroke-linecap="round"
+                    stroke-dasharray="565.49" stroke-dashoffset="565.49" class="ring-anim"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span id="ringPercent" class="text-5xl sm:text-6xl font-extrabold text-emerald900">%0</span>
+            <span class="text-sm font-semibold text-emerald-600 mt-1">Doldu</span>
+            <span id="ringBadge" class="mt-2 text-xs font-bold bg-amber-100 text-amber-700 rounded-full px-3 py-1">%15 İndirim Hedefi</span>
+          </div>
+        </div>
+
+        <div id="billMessage" class="mt-5 w-full bg-mint50 border border-mint200 rounded-2xl px-4 py-3 text-center text-sm sm:text-base text-emerald900 font-medium"></div>
+
+        <!-- Kupon alanı -->
+        <div id="couponBox" class="hidden coupon-box mt-4 w-full rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald900 text-white p-5 text-center shadow-lg">
+          <p class="text-lg font-extrabold">🎉 Tebrikler! Tasarruf hedefini tamamladın!</p>
+          <p class="text-sm text-mint100 mt-1">Bir sonraki faturanda geçerli <b>%15 indirim</b> kuponun hazır:</p>
+          <div class="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
+            <span id="couponCode" class="font-mono font-extrabold text-xl tracking-widest bg-white/15 border-2 border-dashed border-white/60 rounded-xl px-4 py-2.5">YB-INDIRIM15</span>
+            <button id="copyCouponBtn" class="bg-white text-emerald900 font-bold rounded-xl px-4 py-2.5 hover:bg-mint100 transition text-sm">📋 Kopyala</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 w-full mt-4 text-center">
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Geçen Ay</p>
+            <p id="statPrev" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Bu Ay</p>
+            <p id="statNow" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+          <div class="bg-white border border-mint200 rounded-xl py-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-400">Hedef</p>
+            <p id="statGoal" class="font-bold text-emerald900 text-sm sm:text-base">—</p>
+          </div>
+        </div>
+
+        <button id="uploadBtn" class="mt-6 w-full flex items-center justify-center gap-2 bg-emerald900 hover:bg-emerald800 active:scale-[.99] text-white font-semibold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          AI Fatura Yükle ve Analiz Et
+        </button>
+      </div>
+    </section>
+
+    <!-- SAĞ PANEL: ULAŞIM -->
+    <section class="bg-white rounded-3xl border border-mint200 shadow-sm p-5 sm:p-7 fade-in flex flex-col">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-10 h-10 rounded-xl bg-mint100 text-emerald-700 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+        </span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-emerald900">Sürdürülebilir Ulaşım</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Yürü, hedefi doldur, ücretsiz toplu taşıma kazan.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-gradient-to-br from-mint50 to-mint100 border border-mint200 p-5 sm:p-6">
+        <div class="flex items-end justify-between flex-wrap gap-2">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-emerald-700 font-semibold">Aylık Adım Hedefi</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald900"><span id="stepsNow">175.000</span> <span class="text-slate-400 font-semibold text-lg">/ 200.000 Adım</span></p>
+          </div>
+          <span id="stepsPct" class="text-sm font-bold bg-white border border-mint200 text-emerald-700 rounded-full px-3 py-1">%87,5</span>
+        </div>
+
+        <div class="mt-4 h-5 w-full bg-white rounded-full border border-mint200 overflow-hidden">
+          <div id="stepsBar" class="bar-anim h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-700" style="width:0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 px-0.5">
+          <span>0</span><span>50K</span><span>100K</span><span>150K</span><span>200K</span>
+        </div>
+        <p id="stepsRemaining" class="mt-3 text-sm text-emerald900 font-medium"></p>
+
+        <button id="addStepsBtn" type="button" class="mt-4 w-full flex items-center justify-center gap-2 bg-emerald900 hover:bg-emerald800 active:scale-[.99] text-white font-semibold rounded-xl py-3 shadow-lg shadow-emerald-900/20 transition">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          +10.000 Adım Ekle (Demo Simülasyonu)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+        <div class="bg-mint50 border border-mint200 rounded-xl py-3">
+          <p class="text-lg">🚶</p>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400">Günlük Ort.</p>
+          <p class="font-bold text-emerald900 text-sm">~<span id="dailyAvg">5.833</span></p>
+        </div>
+        <div id="carbonCard" class="relative bg-mint100 border border-emerald-300 rounded-xl py-3">
+          <p class="text-lg">🌍</p>
+          <p class="text-[11px] uppercase tracking-wide text-emerald-700 font-semibold">Önlenen Karbon</p>
+          <p class="font-extrabold text-emerald900 text-sm"><span id="stepCarbon">17,5</span> kg CO₂</p>
+          <p class="text-[10px] text-emerald-700">≈ <span id="stepKm">131</span> km yürüyüş</p>
+        </div>
+        <div class="bg-mint50 border border-mint200 rounded-xl py-3">
+          <p class="text-lg">🔥</p>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400">Seri</p>
+          <p class="font-bold text-emerald900 text-sm">12 gün</p>
+        </div>
+      </div>
+      <p class="mt-2 text-[11px] text-slate-400 text-center leading-snug">Hesap: 1 adım ≈ 0,75 m · otomobil ortalaması ≈ 133 g CO₂/km → adım başına ≈ 0,1 g CO₂ (örnek değerler).</p>
+
+      <div class="mt-auto pt-6 space-y-3">
+        <button id="ticketBtn" disabled class="w-full flex items-center justify-center gap-2 font-semibold rounded-2xl py-3.5 transition bg-slate-200 text-slate-400 cursor-not-allowed">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+          Ücretsiz Toplu Taşıma Bileti Oluştur
+        </button>
+        <p id="ticketHint" class="text-xs text-center text-slate-500">Bilet, aylık adım hedefi tamamlandığında aktifleşir.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALT BÖLÜM: DOA & CANLI AI AMBALAJ TARAMA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 pt-4">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-600 bg-mint100 rounded-full px-3 py-1 mb-3">DOA Entegrasyonu</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-emerald900">Devletin Depozito Sistemiyle Tam Uyum</h2>
+      <p class="mt-2 text-slate-500 text-sm sm:text-base">YeşilBakiye, mevcut DOA (Depozito) altyapısının üzerine kurulur; her iade yapay zeka ile tanınır ve kazanca dönüşür.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">♻️</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">1. Ambalajı Tanıt &amp; İade Et</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Depozitolu şişe ve kutularını kameraya okut veya DOA toplama noktalarındaki makinelere bırak.</p>
+      </article>
+
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">🤖</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">2. AI Materyal Analizi</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Gemini Vision ambalaj türünü (PET, Cam, Metal) ve adedini otomatik tespit edip karbon tasarrufunu hesaplar.</p>
+      </article>
+
+      <article class="card-hover bg-white border border-mint200 rounded-3xl p-6">
+        <div class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl mb-4">⭐</div>
+        <h3 class="font-bold text-emerald900 text-lg mb-1.5">3. Anında Yeşil Puan</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Depozito bedelin cüzdanına, karbon kazancın ise Yeşil Puan olarak doğrudan üst paneline eklenir.</p>
+      </article>
+    </div>
+
+    <!-- CANLI DOA AI TARAMA KUTUSU -->
+    <div class="bg-white border border-mint200 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        
+        <!-- Sol Taraf: Yükleme ve Butonlar -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Canlı AI Vision</span>
+            <span class="text-xs text-slate-400 font-medium">DOA Akıllı Geri Dönüşüm</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-emerald900">♻️ Ambalaj veya DOA Fişi Tara</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Elindeki pet şişe, cam şişe, alüminyum kutu veya DOA iade fişinin fotoğrafını yükle; yapay zeka türünü tanıyıp puanını hesabına aktarsın.</p>
+
+          <label class="mt-4 flex flex-col items-center justify-center w-full py-5 px-4 border-2 border-dashed border-emerald-400 rounded-2xl cursor-pointer bg-mint50 hover:bg-mint100 transition text-center">
+            <span class="text-2xl mb-1">📸</span>
+            <span class="text-emerald900 font-bold text-sm">Ambalaj veya DOA Fişi Fotoğrafı Seç</span>
+            <span id="doaFileName" class="text-xs text-slate-500 mt-1">PNG, JPG veya WEBP görsel seçin</span>
+            <input type="file" id="doaImageInput" accept="image/*" class="hidden" />
+          </label>
+
+          <button id="doaDemoBtn" type="button" class="mt-3 w-full text-sm font-semibold text-emerald-700 bg-mint50 hover:bg-mint100 border border-dashed border-emerald-300 rounded-xl py-2.5 transition">
+            ✨ Örnek 3 Adet PET Şişe İadesi Simüle Et (Demo)
           </button>
         </div>
+
+        <!-- Sağ Taraf: Önizleme, Tarama Çizgisi & Sonuç -->
+        <div class="bg-mint50/70 border border-mint200 rounded-2xl p-5 min-h-[220px] flex flex-col justify-center">
+          
+          <!-- Bekleme Durumu -->
+          <div id="doaIdleState" class="text-center py-6">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-white border border-mint200 flex items-center justify-center text-2xl shadow-sm mb-3">🧴</div>
+            <p class="font-bold text-emerald900 text-sm">Henüz bir ambalaj taranmadı</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">Sol taraftan bir şişe/kutu fotoğrafı yüklediğinizde yapay zeka analizi burada görünecektir.</p>
+          </div>
+
+          <!-- Yükleniyor / Tarama Animasyonu -->
+          <div id="doaLoadingState" class="hidden text-center">
+            <div class="relative mx-auto w-40 h-40 bg-white border border-mint200 rounded-2xl shadow overflow-hidden flex items-center justify-center">
+              <img id="doaPreviewImg" class="w-full h-full object-cover" />
+              <div class="scan-line"></div>
+            </div>
+            <p class="mt-3 text-sm font-bold text-emerald900 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 animate-spin text-emerald-600" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".25" stroke-width="4"></circle><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
+              <span>Gemini Vision ambalajı inceliyor...</span>
+            </p>
+          </div>
+
+          <!-- Sonuç Kartı -->
+          <!-- Güvenlik / Hata Durumu (YENİ) -->
+          <div id="doaErrorState" class="hidden fade-in bg-red-50 border-2 border-red-200 rounded-2xl p-5 text-center">
+            <div class="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl mb-2">🛡️</div>
+            <h4 class="font-extrabold text-red-800 text-base">Mükerrer Tarama Engellendi!</h4>
+            <p id="doaErrorText" class="text-xs text-red-700 mt-1.5 leading-relaxed">Bu ambalaj görseli daha önce sisteme işlenmiş. Aynı ambalaj tekrar taranamaz.</p>
+            <button id="doaResetBtn" type="button" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl py-2 text-xs transition">
+              🔄 Farklı Bir Ambalaj Tara
+            </button>
+          </div>
+          
+          <div id="doaResultState" class="hidden fade-in">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="doaMaterialBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald900 text-white">PET Şişe</span>
+              <span id="doaCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">1 Adet</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center my-3">
+              <div class="bg-white border border-mint200 rounded-xl py-2.5 px-1">
+                <p class="text-[10px] uppercase text-slate-400 font-semibold">Depozito</p>
+                <p id="doaDepositVal" class="font-extrabold text-emerald900 text-sm">0,25 ₺</p>
+              </div>
+              <div class="bg-white border border-mint200 rounded-xl py-2.5 px-1">
+                <p class="text-[10px] uppercase text-slate-400 font-semibold">Karbon</p>
+                <p id="doaCarbonVal" class="font-extrabold text-emerald900 text-sm">+0,08 kg</p>
+              </div>
+              <div class="bg-emerald900 rounded-xl py-2.5 px-1">
+                <p class="text-[10px] uppercase text-mint200 font-semibold">Yeşil Puan</p>
+                <p id="doaPointsVal" class="font-extrabold text-white text-sm">+15 YP</p>
+              </div>
+            </div>
+
+            <p id="doaAiNote" class="text-xs text-emerald900 bg-white border border-mint200 rounded-xl p-3 mb-3"></p>
+
+            <button id="doaApplyBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-2.5 text-sm shadow transition">
+              ✅ Yeşil Puanı Cüzdana Ekle
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SON BÖLÜM: YEŞİL PUAN HARCAMA & ETKİ MARKETİ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-2">
+    <div class="bg-gradient-to-br from-emerald900 via-emerald800 to-emerald-700 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald900 bg-mint200 rounded-full px-3 py-1 mb-3">Döngüsel Ödül Sistemi</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">🎁 Yeşil Puan Etki Marketi</h2>
+          <p class="mt-1.5 text-mint100/90 text-sm sm:text-base max-w-2xl">Tasarruf ve geri dönüşümle biriktirdiğin puanları doğaya fidan bağışına, ulaşıma veya sıfır atık indirimlerine dönüştür.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl px-4 py-3 shrink-0">
+          <p class="text-[11px] uppercase tracking-wider text-mint200">Harcanabilir Bakiye</p>
+          <p class="text-xl font-extrabold text-amber-300"><span id="marketPointsMirror">1.250</span> YP</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Ödül 1: Fidan Bağışı -->
+        <div class="card-hover bg-white text-slate-700 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl">🌳</span>
+              <span class="text-xs font-extrabold bg-emerald900 text-white px-3 py-1.5 rounded-full">500 YP</span>
+            </div>
+            <h3 class="font-extrabold text-emerald900 text-lg">1 Adet Fidan Bağışı</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Senin adına doğaya 1 fidan dikilir, dijital sertifikan oluşturulur ve yıllık <b>+22 kg CO₂</b> emilim katkısı eklenir.</p>
+          </div>
+          <div class="mt-5">
+            <div id="rewardCode-fidan" class="hidden mb-3 p-2.5 rounded-xl bg-mint50 border border-dashed border-emerald-400 text-center">
+              <p class="text-[10px] uppercase text-emerald-700 font-bold">Dijital Fidan Sertifika No</p>
+              <p class="font-mono font-extrabold text-emerald900 text-sm mt-0.5 select-all"></p>
+            </div>
+            <button type="button" class="redeem-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 text-sm transition shadow" data-id="fidan" data-cost="500" data-name="1 Adet Fidan Bağışı" data-carbon="22">
+              🌱 Fidan Bağışla (500 YP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ödül 2: Toplu Taşıma Paketi -->
+        <div class="card-hover bg-white text-slate-700 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl">🚌</span>
+              <span class="text-xs font-extrabold bg-emerald900 text-white px-3 py-1.5 rounded-full">400 YP</span>
+            </div>
+            <h3 class="font-extrabold text-emerald900 text-lg">2 Binişlik Ulaşım Kodu</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Şehir içi otobüs ve raylı sistemlerde geçerli 2 ücretsiz biniş hakkını anında dijital kartına tanımla.</p>
+          </div>
+          <div class="mt-5">
+            <div id="rewardCode-ulasim" class="hidden mb-3 p-2.5 rounded-xl bg-mint50 border border-dashed border-emerald-400 text-center">
+              <p class="text-[10px] uppercase text-emerald-700 font-bold">Ulaşım Yükleme Kodu</p>
+              <p class="font-mono font-extrabold text-emerald900 text-sm mt-0.5 select-all"></p>
+            </div>
+            <button type="button" class="redeem-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 text-sm transition shadow" data-id="ulasim" data-cost="400" data-name="2 Binişlik Ulaşım Kodu" data-carbon="0">
+              🎫 Biniş Kodu Al (400 YP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ödül 3: Sıfır Atık Kahve İndirimi -->
+        <div class="card-hover bg-white text-slate-700 rounded-3xl p-6 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-mint100 flex items-center justify-center text-2xl">🥤</span>
+              <span class="text-xs font-extrabold bg-emerald900 text-white px-3 py-1.5 rounded-full">300 YP</span>
+            </div>
+            <h3 class="font-extrabold text-emerald900 text-lg">Sıfır Atık Kafe %25 Çeki</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Anlaşmalı yerel kafelerde kendi termosunla alacağın içeceklerde %25 indirim kazan, tek kullanımlık atığı önle.</p>
+          </div>
+          <div class="mt-5">
+            <div id="rewardCode-kahve" class="hidden mb-3 p-2.5 rounded-xl bg-mint50 border border-dashed border-emerald-400 text-center">
+              <p class="text-[10px] uppercase text-emerald-700 font-bold">Yerel Esnaf İndirim Kodu</p>
+              <p class="font-mono font-extrabold text-emerald900 text-sm mt-0.5 select-all"></p>
+            </div>
+            <button type="button" class="redeem-btn w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 text-sm transition shadow" data-id="kahve" data-cost="300" data-name="Sıfır Atık Kafe %25 Çeki" data-carbon="0.5">
+              ☕ İndirim Çeki Al (300 YP)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-mint200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-slate-500">
+      <p class="font-semibold text-emerald900">🌿 YeşilBakiye</p>
+      <p>Hackathon prototipi · Tüm veriler örnek amaçlıdır.</p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] max-w-[92%] sm:max-w-md bg-emerald900 text-white rounded-2xl shadow-2xl px-5 py-3.5 text-sm font-medium flex items-start gap-3">
+    <span class="text-lg leading-none">ℹ️</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- KONFETİ KATMANI -->
+  <div id="confettiLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-[80]"></div>
+
+  <!-- FATURA ANALİZ MODALI -->
+  <div id="analysisModal" class="hidden fixed inset-0 z-50 bg-emerald900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl fade-in max-h-[94vh] overflow-y-auto my-auto">
+
+      <div class="bg-gradient-to-br from-emerald900 to-emerald-600 text-white px-6 py-5 flex items-start justify-between gap-3 rounded-t-3xl">
+        <div>
+          <p class="text-mint200 text-xs uppercase tracking-widest font-semibold">Yapay Zeka Destekli (Gemini Vision OCR)</p>
+          <h3 class="text-xl font-extrabold">Fatura Yükle ve Analiz Et</h3>
+        </div>
+        <button id="modalCloseX" aria-label="Kapat" class="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg leading-none transition">✕</button>
+      </div>
+
+      <!-- GÖRÜNÜM 1: FORM -->
+      <div id="viewForm" class="p-6">
+        
+        <div class="mb-5">
+          <p class="text-sm font-semibold text-emerald900 mb-2">📸 Fatura Görseli Yükle (AI Otomatik Okur)</p>
+          <label class="flex flex-col items-center justify-center w-full py-4 px-3 border-2 border-dashed border-emerald-400 rounded-2xl cursor-pointer bg-mint50 hover:bg-mint100 transition text-center">
+            <span class="text-emerald900 font-bold text-sm">Fatura veya Sayaç Fotoğrafı Seç</span>
+            <span id="selectedFileName" class="text-xs text-slate-500 mt-1">JPG, PNG veya WEBP formatında görsel yükleyin</span>
+            <input type="file" id="billImageInput" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <div class="relative flex py-2 items-center mb-4">
+          <div class="flex-grow border-t border-mint200"></div>
+          <span class="flex-shrink mx-3 text-xs text-slate-400 uppercase font-semibold">veya değerleri kontrol et / düzenle</span>
+          <div class="flex-grow border-t border-mint200"></div>
+        </div>
+
+        <p class="text-sm font-semibold text-emerald900 mb-2">1. Fatura Türü</p>
+        <div id="typeSelector" class="grid grid-cols-3 gap-2 mb-5">
+          <button type="button" data-type="electric" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">⚡ Elektrik</button>
+          <button type="button" data-type="water" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">💧 Su</button>
+          <button type="button" data-type="gas" class="type-btn rounded-xl py-3 text-sm font-semibold border transition">🔥 Doğalgaz</button>
+        </div>
+
+        <p class="text-sm font-semibold text-emerald900 mb-2">2. Tüketim Değerleri</p>
+
+        <!-- EPDK / TÜİK Referans Bilgi Kutusu -->
+        <div id="refInfoBanner" class="hidden mb-3 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-800 flex items-center gap-2">
+          <span>📊</span>
+          <span><b>Soğuk Başlangıç Referansı:</b> Geçmiş fatura verisi bulunamadığı için <b>Türkiye Hanehalkı Ortalaması</b> referans alındı.</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs text-slate-500 font-medium">Geçen Ay Tüketimi</span>
+
+            <div class="mt-1 flex items-center rounded-xl border border-mint200 bg-mint50 focus-within:border-emerald-500 focus-within:bg-white transition overflow-hidden">
+              <input id="inPrev" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 240" class="w-full bg-transparent px-3 py-3 outline-none text-emerald900 font-semibold" />
+              <span class="unit-label px-3 text-sm text-slate-400 font-medium">kWh</span>
+            </div>
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-500 font-medium">Bu Ay Tüketimi</span>
+            <div class="mt-1 flex items-center rounded-xl border border-mint200 bg-mint50 focus-within:border-emerald-500 focus-within:bg-white transition overflow-hidden">
+              <input id="inNow" type="text" inputmode="decimal" autocomplete="off" placeholder="örn. 190" class="w-full bg-transparent px-3 py-3 outline-none text-emerald900 font-semibold" />
+              <span class="unit-label px-3 text-sm text-slate-400 font-medium">kWh</span>
+            </div>
+          </label>
+        </div>
+        <p id="formError" class="hidden mt-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <button id="demoFillBtn" type="button" class="mt-4 w-full text-sm font-semibold text-emerald-700 bg-mint50 hover:bg-mint100 border border-dashed border-emerald-300 rounded-xl py-3 transition">
+          ✨ Otomatik Tasarruflu Fatura Doldur (Demo)
+        </button>
+
+        <button id="analyzeBtn" type="button" class="mt-3 w-full bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">
+          Analiz Et
+        </button>
+      </div>
+
+      <!-- GÖRÜNÜM 2: OCR YÜKLENİYOR -->
+      <div id="viewLoading" class="hidden p-6 sm:p-8 text-center">
+        <div class="relative mx-auto w-44 h-56 bg-white border border-mint200 rounded-xl shadow-md overflow-hidden p-4 text-left flex items-center justify-center">
+          <img id="ocrPreviewImg" class="hidden absolute inset-0 w-full h-full object-cover opacity-85" />
+          <div id="ocrMockDoc" class="w-full">
+            <div class="h-3 w-20 bg-emerald-200 rounded mb-3"></div>
+            <div class="h-2 w-full bg-slate-100 rounded mb-2"></div>
+            <div class="h-2 w-5/6 bg-slate-100 rounded mb-2"></div>
+            <div class="h-2 w-4/6 bg-slate-100 rounded mb-5"></div>
+            <div class="h-2 w-full bg-mint100 rounded mb-2"></div>
+            <div class="h-2 w-full bg-mint100 rounded mb-2"></div>
+            <div class="h-2 w-3/4 bg-mint100 rounded mb-5"></div>
+            <div class="h-6 w-24 bg-emerald-100 rounded ml-auto"></div>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="mt-6 flex items-center justify-center gap-3 text-emerald900 font-bold">
+          <svg class="w-5 h-5 animate-spin text-emerald-600" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity=".25" stroke-width="4"></circle><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span>Yapay Zeka Fatura Okuyor (OCR)...</span>
+        </div>
+        <p id="ocrSub" class="mt-2 text-sm text-slate-500">Tüketim değerleri okunuyor…</p>
+        <div class="mt-4 h-2 w-full bg-mint100 rounded-full overflow-hidden">
+          <div id="ocrBar" class="h-full bg-emerald-500 rounded-full" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- GÖRÜNÜM 3: SONUÇ -->
+      <div id="viewResult" class="hidden p-6"></div>
+    </div>
+  </div>
+
+  <!-- GEÇMİŞ FATURALAR LİSTESİ -->
+<div class="mt-6 bg-white rounded-2xl border border-mint200 p-4 sm:p-5 shadow-sm">
+  <div class="flex items-center justify-between mb-3">
+    <h4 class="font-extrabold text-emerald900 text-sm flex items-center gap-2">
+      📜 Geçmiş Fatura Analizlerim
+    </h4>
+    <span id="invoiceCountBadge" class="text-[11px] font-bold bg-mint100 text-emerald900 px-2.5 py-0.5 rounded-full">0 Kayıt</span>
+  </div>
+  <div id="invoiceHistoryList" class="space-y-2 max-h-48 overflow-y-auto text-xs text-slate-600">
+    <p class="text-slate-400 italic">Henüz analiz edilmiş fatura bulunmuyor. Yukarıdan fatura yükleyerek başlayın.</p>
+  </div>
+</div>
+
+  <!-- BİLET MODALI -->
+  <div id="ticketModal" class="hidden fixed inset-0 z-50 bg-emerald900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl fade-in my-auto">
+      <div class="bg-gradient-to-br from-emerald900 to-emerald-600 text-white px-6 py-5 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-mint200 text-xs uppercase tracking-widest font-semibold">Ücretsiz Toplu Taşıma</p>
+          <h3 class="text-xl font-extrabold">Yeşil Bilet</h3>
+        </div>
+        <button id="ticketCloseX" aria-label="Kapat" class="w-9 h-9 shrink-0 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg leading-none transition">✕</button>
+      </div>
+
+      <div class="p-6 text-center">
+        <div id="ticketStatus" class="inline-flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full px-4 py-2 text-sm font-bold">
+          <span id="statusDot" class="live-dot w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="statusText">1 Ücretsiz Toplu Taşıma Biniş Hakkı Aktif</span>
+        </div>
+
+        <div class="relative mx-auto mt-5 w-56 h-56 sm:w-60 sm:h-60 p-1.5 bg-white border-2 border-mint200 rounded-2xl shadow-inner">
+          <div id="qrHolder" class="qr-wrap w-full h-full"></div>
+          <div id="qrExpired" class="hidden absolute inset-0 rounded-2xl bg-white/90 backdrop-blur-[2px] flex-col items-center justify-center text-center p-4">
+            <span class="text-4xl">⏱️</span>
+            <p class="mt-2 font-extrabold text-emerald900">QR kod süresi doldu</p>
+            <p class="text-xs text-slate-500 mt-1">Güvenlik için kod 60 saniyede bir yenilenir.</p>
+          </div>
+        </div>
+
+        <p id="ticketCode" class="mt-4 font-mono font-bold text-emerald900 tracking-widest text-lg"></p>
+        <p class="text-xs text-slate-500">QR kodu turnikedeki okuyucuya gösterin.</p>
+
+        <div class="mt-4 rounded-2xl bg-mint50 border border-mint200 p-4">
+          <div class="flex items-baseline justify-center gap-1.5">
+            <span id="countNum" class="inline-block text-4xl font-extrabold tabular-nums text-emerald900">60</span>
+            <span class="text-sm font-semibold text-slate-500">saniye</span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wide text-slate-400 mt-0.5">QR kodun kalan geçerlilik süresi</p>
+          <div class="mt-3 h-2.5 bg-white rounded-full overflow-hidden border border-mint200">
+            <div id="countBar" class="h-full rounded-full bg-emerald-500" style="width:100%"></div>
+          </div>
+        </div>
+
+        <button id="refreshQrBtn" type="button" class="hidden mt-4 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3 transition">🔄 Yeni QR Kod Oluştur</button>
+        <button id="closeModal" type="button" class="mt-3 w-full bg-emerald900 hover:bg-emerald800 text-white font-semibold rounded-xl py-3 transition">Kapat</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="bildirim"></div>
+  <!-- YEŞİL KOÇ YÜZEN BUTON & SOHBET PENCERESİ -->
+  <div class="fixed bottom-5 right-5 z-[60] flex flex-col items-end">
+    
+    <!-- Sohbet Penceresi -->
+    <div id="coachWindow" class="hidden mb-3 w-[340px] sm:w-[380px] bg-white border border-mint200 rounded-3xl shadow-2xl overflow-hidden fade-in">
+      <!-- Başlık -->
+      <div class="bg-gradient-to-r from-emerald900 to-emerald-600 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-lg">🌱</span>
+          <div>
+            <h4 class="font-extrabold text-sm leading-tight">Yeşil Koç AI</h4>
+            <p class="text-[11px] text-mint200">Canlı Verilerinle 2030 Projeksiyonu</p>
+          </div>
+        </div>
+        <button id="coachCloseBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-sm transition">✕</button>
+      </div>
+
+      <!-- Mesaj Geçmişi -->
+      <div id="coachMessages" class="p-4 h-64 overflow-y-auto space-y-3 bg-mint50/50 text-sm">
+        <div class="bg-white border border-mint200 rounded-2xl rounded-tl-sm p-3 text-emerald900 shadow-sm text-xs leading-relaxed">
+          Merhaba! 👋 Cüzdanındaki güncel karbon, adım ve fatura verilerini analiz ediyorum. Gelecek projeksiyonunu veya tasarruf planını hemen hesaplayabilirim!
+        </div>
+      </div>
+
+      <!-- Hazır Hızlı Sorular -->
+      <div class="px-3 py-2 bg-white border-t border-mint100 flex gap-1.5 overflow-x-auto">
+        <button type="button" class="coach-chip shrink-0 text-[11px] font-semibold bg-mint100 hover:bg-mint200 text-emerald900 px-2.5 py-1.5 rounded-full transition" data-q="Bu tempoyla 2030 yılına kadar doğaya katkım ve kurtardığım ağaç sayısı ne olur?">
+          🌳 2030 Projeksiyonum
+        </button>
+        <button type="button" class="coach-chip shrink-0 text-[11px] font-semibold bg-mint100 hover:bg-mint200 text-emerald900 px-2.5 py-1.5 rounded-full transition" data-q="Mevcut fatura verilerime göre en hızlı hangi alanda %15 tasarruf yapabilirim?">
+          ⚡ Tasarruf Önerisi
+        </button>
+        <button type="button" class="coach-chip shrink-0 text-[11px] font-semibold bg-mint100 hover:bg-mint200 text-emerald900 px-2.5 py-1.5 rounded-full transition" data-q="Bugüne kadar engellediğim karbon miktarı günlük hayatta neye denk geliyor?">
+          🌍 Karbon Karşılığı
+        </button>
+      </div>
+
+      <!-- Soru Giriş Alanı -->
+      <form id="coachForm" class="p-3 bg-white border-t border-mint200 flex items-center gap-2">
+        <input id="coachInput" type="text" placeholder="Verilerine göre bir soru sor..." class="flex-1 bg-mint50 border border-mint200 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-xs text-emerald900 outline-none" autocomplete="off" />
+        <button id="coachSendBtn" type="submit" class="bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-xl px-3.5 py-2 text-xs transition shrink-0">
+          Sor
+        </button>
+      </form>
+    </div>
+
+    <!-- Yüzen Tetikleyici Buton -->
+    <button id="coachToggleBtn" type="button" class="flex items-center gap-2.5 bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-full pl-4 pr-5 py-3.5 shadow-xl shadow-emerald-900/30 transition active:scale-95">
+      <span class="relative flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+      </span>
+      <span class="text-sm">🌱 Yeşil Koç'a Sor</span>
+    </button>
+  </div>
 
   <script>
-    const YORUNGE_CEVRE = 2 * Math.PI * 74;
+/* =========================================================
+   KÜTÜPHANESİZ QR KOD ÜRETİCİ
+========================================================= */
+var QR = (function () {
+  'use strict';
 
-    function kopyala(veri) {
-      return JSON.parse(JSON.stringify(veri));
+  var ECC_PER_BLOCK = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+  var NUM_BLOCKS    = [-1,  1,  1,  1,  2,  2,  4,  4,  4,  5,  5];
+  var MAX_VER = 10;
+
+  function rawModules(ver) {
+    var r = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var na = Math.floor(ver / 7) + 2;
+      r -= (25 * na - 10) * na - 55;
+      if (ver >= 7) r -= 36;
     }
+    return r;
+  }
+  function dataCodewords(ver) {
+    return Math.floor(rawModules(ver) / 8) - ECC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+  }
 
-    const params = new URLSearchParams(window.location.search);
-    const gelenAd = params.get("ad");
-    const gelenSoyad = params.get("soyad");
-    const urlAdim = Number(params.get("adim"));
-
-    const adSoyad = gelenAd
-      ? gelenAd.trim() + (gelenSoyad ? " " + gelenSoyad.trim() : "")
-      : "Genç Dostum";
-
-    document.getElementById("kullaniciAdi").textContent = adSoyad;
-
-    const KARAKTERLER = [
-      { id: "dino", ad: "Minik Dino", ten: "#b8e6c8", yanak: "#fda4af", kulakTipi: "dino" },
-      { id: "inek", ad: "Benekli İnek", ten: "#ffffff", yanak: "#fca5a5", kulakTipi: "inek" },
-      { id: "ordek", ad: "Sarı Ördek", ten: "#fde047", yanak: "#fb7185", kulakTipi: "ordek" }
-    ];
-
-    const KIYAFETLER = [
-      { id: "salopet_sari", ad: "Sarı Ördek Salopet", ust: "#fef08a", onluk: "#facc15", desen: "ordek", gerekenPuan: 0 },
-      { id: "ekose_kahve", ad: "Ekoseli Kahve Üst", ust: "#fef3c7", onluk: "#92400e", desen: "ekose", gerekenPuan: 0 },
-      { id: "kareli_pembe", ad: "Pembe Kareli Üst", ust: "#ffffff", onluk: "#fbcfe8", desen: "kalp", gerekenPuan: 15 },
-      { id: "koyu_tulum", ad: "Mantarlı Tulum", ust: "#bbf7d0", onluk: "#57534e", desen: "mantar", gerekenPuan: 30 },
-      { id: "mavi_tulum", ad: "Gökyüzü Tulum", ust: "#e0f2fe", onluk: "#38bdf8", desen: "yildiz", gerekenPuan: 50 }
-    ];
-
-    const SAPKALAR = [
-      { id: "yok", ad: "Şapkasız", gerekenPuan: 0 },
-      { id: "kiraz", ad: "Kirazlı Şapka", gerekenPuan: 0 },
-      { id: "kelebek", ad: "Nane Kelebek Şapka", gerekenPuan: 20 },
-      { id: "siyah", ad: "Siyah Kova Şapka", gerekenPuan: 40 }
-    ];
-
-    const AKSESUARLAR = [
-      { id: "yok", ad: "Aksesuarsız", gerekenPuan: 0 },
-      { id: "canta", ad: "Mor Çiçekli Çanta", gerekenPuan: 0 },
-      { id: "gozluk", ad: "Lila Gözlük", gerekenPuan: 25 },
-      { id: "kurdele", ad: "Pembe Kurdele", gerekenPuan: 45 }
-    ];
-
-    const DOGRULAMALI_GOREVLER = [
-      {
-        id: "adim_500",
-        baslik: "En az 500 adım yürü",
-        kosulMetin: "Şart: Sağlık/sensör verisinde en az 500 adım olmalı",
-        puan: 15,
-        tur: "adim",
-        esikAdim: 500
-      },
-      {
-        id: "aylik_hedef_10k",
-        baslik: "Aylık yürüyüşte 10.000 adımı geç",
-        kosulMetin: "Şart: Toplam adım sayın en az 10.000 olmalı",
-        puan: 25,
-        tur: "adim",
-        esikAdim: 10000
-      },
-      {
-        id: "eko_soru",
-        baslik: "Sürdürülebilir ulaşım nedir? (Kısa soruyu yanıtla)",
-        kosulMetin: "Şart: 'yürüyüş', 'bisiklet' veya 'toplu taşıma' yazarak doğrula",
-        puan: 10,
-        tur: "cevap",
-        placeholder: "Cevabını yaz..."
-      }
-    ];
-
-    const ROZETLER = [
-      { id: "ilk_filiz", ikon: "🌱", ad: "İlk Filiz", kosulMetin: "15+ YP", acikMi: (d) => d.puan >= 15 },
-      { id: "yesil_adim", ikon: "🌿", ad: "Yeşil Gezgin", kosulMetin: "40+ YP", acikMi: (d) => d.puan >= 40 },
-      { id: "gezgin", ikon: "👟", ad: "Yarı Hedef Gezgini", kosulMetin: "60.000+ Adım", acikMi: (d) => d.adim >= 60000 },
-      { id: "dunya_kahramani", ikon: "🌍", ad: "Dünya Kahramanı", kosulMetin: "120.000+ Adım", acikMi: (d) => d.adim >= 120000 }
-    ];
-
-    const STORAGE_KEY = "genc_yesilbakiye_v10_lunapark_" + adSoyad.toLowerCase().replace(/\s+/g, "_");
-    const varsayilanDurum = {
-      puan: 0,
-      adim: 0,
-      aylikHedef: 120000,
-      kaynak: "",
-      tamamlananGorevler: [],
-      lunaparkBiletKodu: "",
-      avatar: {
-        karakter: "dino",
-        kiyafet: "salopet_sari",
-        sapka: "kiraz",
-        aksesuar: "canta"
-      }
-    };
-
-    let durum = kopyala(varsayilanDurum);
-    try {
-      const kayitli = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (kayitli && typeof kayitli === "object") {
-        durum = {
-          ...kopyala(varsayilanDurum),
-          ...kayitli,
-          tamamlananGorevler: Array.isArray(kayitli.tamamlananGorevler) ? kayitli.tamamlananGorevler : [],
-          avatar: { ...varsayilanDurum.avatar, ...(kayitli.avatar || {}) }
-        };
-      }
-    } catch (_) {}
-
-    if (Number.isFinite(urlAdim) && urlAdim > 0) {
-      durum.adim = Math.floor(urlAdim);
-      durum.kaynak = "Sağlık / Kestirme bağlantısından senkronize edildi";
+  function gfMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
     }
-
-    function seviyeBul(puan) {
-      if (puan >= 120) return "🏆 Doğa Efsanesi";
-      if (puan >= 60) return "🌳 Yeşil Kahraman";
-      if (puan >= 25) return "🌿 Fidan Dostu";
-      return "🌱 Filiz";
-    }
-
-    function karakterSvg(boyut, av) {
-      const k = KARAKTERLER.find((x) => x.id === av.karakter) || KARAKTERLER[0];
-      const g = KIYAFETLER.find((x) => x.id === av.kiyafet) || KIYAFETLER[0];
-
-      let kulakSvg = "";
-      if (k.kulakTipi === "dino") {
-        kulakSvg = `
-          <polygon points="43,25 50,9 56,25" fill="#86efac" stroke="#3b2f2f" stroke-width="3" stroke-linejoin="round"/>
-          <polygon points="55,24 62,8 68,25" fill="#86efac" stroke="#3b2f2f" stroke-width="3" stroke-linejoin="round"/>
-        `;
-      } else if (k.kulakTipi === "inek") {
-        kulakSvg = `
-          <polygon points="39,27 33,12 46,22" fill="#fde047" stroke="#3b2f2f" stroke-width="2.5"/>
-          <polygon points="71,27 77,12 64,22" fill="#fde047" stroke="#3b2f2f" stroke-width="2.5"/>
-          <ellipse cx="32" cy="37" rx="8" ry="4.5" fill="#ffffff" stroke="#3b2f2f" stroke-width="2.5"/>
-          <ellipse cx="78" cy="37" rx="8" ry="4.5" fill="#ffffff" stroke="#3b2f2f" stroke-width="2.5"/>
-        `;
-      } else if (k.kulakTipi === "ordek") {
-        kulakSvg = `
-          <circle cx="46" cy="18" r="5" fill="#fde047" stroke="#3b2f2f" stroke-width="2.5"/>
-          <circle cx="55" cy="16" r="5.5" fill="#fde047" stroke="#3b2f2f" stroke-width="2.5"/>
-          <circle cx="64" cy="18" r="5" fill="#fde047" stroke="#3b2f2f" stroke-width="2.5"/>
-        `;
+    return z;
+  }
+  function rsDivisor(deg) {
+    var res = [], i, j;
+    for (i = 0; i < deg; i++) res.push(0);
+    res[deg - 1] = 1;
+    var root = 1;
+    for (i = 0; i < deg; i++) {
+      for (j = 0; j < deg; j++) {
+        res[j] = gfMul(res[j], root);
+        if (j + 1 < deg) res[j] ^= res[j + 1];
       }
-
-      const inekBenek = k.kulakTipi === "inek"
-        ? `<circle cx="66" cy="29" r="7" fill="#27272a"/><circle cx="42" cy="79" r="5" fill="#27272a"/><circle cx="68" cy="88" r="4.5" fill="#27272a"/>`
-        : "";
-
-      const ordekGaga = k.kulakTipi === "ordek"
-        ? `<ellipse cx="55" cy="48" rx="7" ry="4" fill="#fb923c" stroke="#3b2f2f" stroke-width="2"/>`
-        : `<path d="M50,49 Q55,54 60,49" stroke="#3b2f2f" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-
-      const ikonHarita = { ordek: "🐥", ekose: "🎀", kalp: "💖", mantar: "🍄", yildiz: "⭐" };
-      const desenSvg = `<text x="55" y="88" text-anchor="middle" font-size="12">${ikonHarita[g.desen] || "🌿"}</text>`;
-
-      let sapkaSvg = "";
-      if (av.sapka === "kiraz") {
-        sapkaSvg = `
-          <path d="M32,30 Q55,14 78,30 Z" fill="#fbcfe8" stroke="#3b2f2f" stroke-width="2.6"/>
-          <text x="55" y="27" text-anchor="middle" font-size="10">🍒</text>
-        `;
-      } else if (av.sapka === "kelebek") {
-        sapkaSvg = `
-          <path d="M31,30 Q55,13 79,30 Z" fill="#a7f3d0" stroke="#3b2f2f" stroke-width="2.6"/>
-          <text x="55" y="27" text-anchor="middle" font-size="10">🦋</text>
-        `;
-      } else if (av.sapka === "siyah") {
-        sapkaSvg = `<path d="M30,30 Q55,13 80,30 Z" fill="#27272a" stroke="#111827" stroke-width="2.6"/>`;
-      }
-
-      let aksesuarSvg = "";
-      if (av.aksesuar === "canta") {
-        aksesuarSvg = `<rect x="74" y="68" width="14" height="19" rx="5" fill="#c084fc" stroke="#3b2f2f" stroke-width="2.4"/>`;
-      } else if (av.aksesuar === "gozluk") {
-        aksesuarSvg = `
-          <rect x="41" y="36" width="12" height="8" rx="3" fill="#e9d5ff" fill-opacity="0.7" stroke="#7e22ce" stroke-width="2"/>
-          <rect x="57" y="36" width="12" height="8" rx="3" fill="#e9d5ff" fill-opacity="0.7" stroke="#7e22ce" stroke-width="2"/>
-          <line x1="53" y1="40" x2="57" y2="40" stroke="#7e22ce" stroke-width="2"/>
-        `;
-      } else if (av.aksesuar === "kurdele") {
-        aksesuarSvg = `<text x="55" y="67" text-anchor="middle" font-size="11">🎀</text>`;
-      }
-
-      return `
-        <svg viewBox="0 0 110 124" width="${boyut}" height="${Math.round(boyut * 1.12)}">
-          ${kulakSvg}
-          <circle cx="55" cy="42" r="21" fill="${k.ten}" stroke="#3b2f2f" stroke-width="3"/>
-          ${inekBenek}
-          <circle cx="47" cy="40" r="3" fill="#1f2937"/>
-          <circle cx="63" cy="40" r="3" fill="#1f2937"/>
-          <ellipse cx="39" cy="46" rx="5" ry="3" fill="${k.yanak}" opacity="0.85"/>
-          <ellipse cx="71" cy="46" rx="5" ry="3" fill="${k.yanak}" opacity="0.85"/>
-          ${ordekGaga}
-          ${aksesuarSvg}
-          <ellipse cx="32" cy="80" rx="6.5" ry="11" fill="${g.ust}" stroke="#3b2f2f" stroke-width="2.8"/>
-          <ellipse cx="78" cy="80" rx="6.5" ry="11" fill="${g.ust}" stroke="#3b2f2f" stroke-width="2.8"/>
-          <rect x="37" y="65" width="36" height="34" rx="11" fill="${g.ust}" stroke="#3b2f2f" stroke-width="3"/>
-          <path d="M42,74 L68,74 L66,99 L44,99 Z" fill="${g.onluk}" stroke="#3b2f2f" stroke-width="2.5"/>
-          ${desenSvg}
-          <ellipse cx="46" cy="105" rx="7.5" ry="6" fill="${k.ten}" stroke="#3b2f2f" stroke-width="2.8"/>
-          <ellipse cx="64" cy="105" rx="7.5" ry="6" fill="${k.ten}" stroke="#3b2f2f" stroke-width="2.8"/>
-          ${sapkaSvg}
-        </svg>
-      `;
+      root = gfMul(root, 2);
     }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = div.map(function () { return 0; });
+    data.forEach(function (b) {
+      var f = b ^ res.shift();
+      res.push(0);
+      div.forEach(function (c, i) { res[i] ^= gfMul(c, f); });
+    });
+    return res;
+  }
 
-    function bildirimGoster(mesaj) {
-      const el = document.getElementById("bildirim");
-      el.textContent = mesaj;
-      el.classList.add("show");
-      clearTimeout(window._bildirimTimer);
-      window._bildirimTimer = setTimeout(() => el.classList.remove("show"), 2500);
+  function encodeData(bytes, ver) {
+    var cap = dataCodewords(ver) * 8, bits = [], i, k;
+    function put(val, len) { for (var j = len - 1; j >= 0; j--) bits.push((val >>> j) & 1); }
+    put(4, 4);
+    put(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(function (b) { put(b, 8); });
+    put(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var out = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var v = 0;
+      for (k = 0; k < 8; k++) v = (v << 1) | bits[i + k];
+      out.push(v);
     }
+    return out;
+  }
 
-    function gorevListesiniCiz() {
-      const wrap = document.getElementById("gunlukGorevListesi");
-      wrap.innerHTML = "";
-      document.getElementById("gorevSayaci").textContent =
-        `${durum.tamamlananGorevler.length} / ${DOGRULAMALI_GOREVLER.length} Tamamlandı`;
+  function addEccAndInterleave(data, ver) {
+    var nb = NUM_BLOCKS[ver], eccLen = ECC_PER_BLOCK[ver];
+    var raw = Math.floor(rawModules(ver) / 8);
+    var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    var blocks = [], div = rsDivisor(eccLen), k = 0, i, j;
+    for (i = 0; i < nb; i++) {
+      var dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1));
+      k += dat.length;
+      var ecc = rsRemainder(dat, div);
+      if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    var res = [];
+    for (i = 0; i < blocks[0].length; i++) {
+      for (j = 0; j < blocks.length; j++) {
+        if (i !== shortLen - eccLen || j >= nShort) res.push(blocks[j][i]);
+      }
+    }
+    return res;
+  }
 
-      DOGRULAMALI_GOREVLER.forEach((g) => {
-        const bitti = durum.tamamlananGorevler.includes(g.id);
-        const row = document.createElement("div");
-        row.className = "check-item" + (bitti ? " done" : "");
+  function alignPositions(ver) {
+    if (ver === 1) return [];
+    var na = Math.floor(ver / 7) + 2;
+    var step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2;
+    var res = [6];
+    for (var pos = ver * 4 + 10; res.length < na; pos -= step) res.splice(1, 0, pos);
+    return res;
+  }
 
-        let altKontrolHtml = "";
-        if (bitti) {
-          altKontrolHtml = `<div class="check-req">✓ Doğrulandı ve ${g.puan} YP eklendi</div>`;
-        } else if (g.tur === "adim") {
-          const uygun = durum.adim >= g.esikAdim;
-          altKontrolHtml = `
-            <div class="verify-row">
-              <span class="check-req">Mevcut: ${durum.adim.toLocaleString("tr-TR")} / ${g.esikAdim.toLocaleString("tr-TR")} adım</span>
-              <button type="button" class="verify-btn" ${uygun ? "" : "disabled"}>Doğrula</button>
-            </div>
-          `;
-        } else if (g.tur === "cevap") {
-          altKontrolHtml = `
-            <div class="verify-row">
-              <input type="text" class="verify-input" placeholder="${g.placeholder}" />
-              <button type="button" class="verify-btn">Kontrol Et</button>
-            </div>
-          `;
+  function penalty(mod) {
+    var n = mod.length, score = 0, x, y, i, dark = 0;
+    var lines = [];
+    for (y = 0; y < n; y++) {
+      lines.push(mod[y]);
+      var col = [];
+      for (x = 0; x < n; x++) { col.push(mod[x][y]); if (mod[y][x]) dark++; }
+      lines.push(col);
+    }
+    var A = [1,0,1,1,1,0,1,0,0,0,0], B = [0,0,0,0,1,0,1,1,1,0,1];
+    lines.forEach(function (ln) {
+      var run = 1;
+      for (i = 1; i <= n; i++) {
+        if (i < n && ln[i] === ln[i - 1]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      for (i = 0; i + 11 <= n; i++) {
+        var a = true, b = true;
+        for (var t = 0; t < 11; t++) {
+          var v = ln[i + t] ? 1 : 0;
+          if (v !== A[t]) a = false;
+          if (v !== B[t]) b = false;
         }
+        if (a) score += 40;
+        if (b) score += 40;
+      }
+    });
+    for (y = 0; y < n - 1; y++) {
+      for (x = 0; x < n - 1; x++) {
+        var c = mod[y][x];
+        if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) score += 3;
+      }
+    }
+    var total = n * n;
+    score += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+    return score;
+  }
 
-        row.innerHTML = `
-          <div class="check-top">
-            <span>${bitti ? "✅" : "🔒"} ${g.baslik}</span>
-            <span class="pts-tag">${bitti ? "Alındı" : "+" + g.puan + " YP"}</span>
-          </div>
-          <div class="check-req">${g.kosulMetin}</div>
-          ${altKontrolHtml}
-        `;
+  function buildMatrix(codewords, ver) {
+    var size = ver * 4 + 17, mod = [], fn = [], x, y, i, j;
+    for (y = 0; y < size; y++) {
+      mod.push(new Array(size).fill(false));
+      fn.push(new Array(size).fill(false));
+    }
+    function setFn(px, py, dark) {
+      if (px < 0 || py < 0 || px >= size || py >= size) return;
+      mod[py][px] = dark; fn[py][px] = true;
+    }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(cx + dx, cy + dy, d !== 2 && d !== 4);
+      }
+    }
+    function align(cx, cy) {
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++)
+        setFn(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    function bit(v, n) { return ((v >>> n) & 1) !== 0; }
 
-        const btn = row.querySelector(".verify-btn");
-        if (btn && !bitti) {
-          btn.addEventListener("click", () => {
-            if (g.tur === "adim" && durum.adim < g.esikAdim) {
-              bildirimGoster(`En az ${g.esikAdim.toLocaleString("tr-TR")} adım verisi gerekiyor.`);
-              return;
-            }
-            if (g.tur === "cevap") {
-              const girdi = (row.querySelector(".verify-input")?.value || "").toLowerCase().trim();
-              if (
-                !girdi.includes("yürüy") &&
-                !girdi.includes("bisiklet") &&
-                !girdi.includes("toplu")
-              ) {
-                bildirimGoster("İpucu: Yürüyüş, bisiklet veya toplu taşıma yazabilirsin.");
-                return;
-              }
-            }
+    function formatBits(mask) {
+      var data = (0 << 3) | mask;
+      var rem = data;
+      for (var k = 0; k < 10; k++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bits = ((data << 10) | rem) ^ 0x5412;
+      for (var a = 0; a <= 5; a++) setFn(8, a, bit(bits, a));
+      setFn(8, 7, bit(bits, 6));
+      setFn(8, 8, bit(bits, 7));
+      setFn(7, 8, bit(bits, 8));
+      for (var b = 9; b < 15; b++) setFn(14 - b, 8, bit(bits, b));
+      for (var c = 0; c < 8; c++) setFn(size - 1 - c, 8, bit(bits, c));
+      for (var d = 8; d < 15; d++) setFn(8, size - 15 + d, bit(bits, d));
+      setFn(8, size - 8, true);
+    }
 
-            durum.tamamlananGorevler.push(g.id);
-            durum.puan += g.puan;
-            kaydetVeCiz();
-            bildirimGoster(`Görev doğrulandı! +${g.puan} Yeşil Puan kazandın.`);
+    for (i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var ap = alignPositions(ver), na = ap.length;
+    for (i = 0; i < na; i++) for (j = 0; j < na; j++) {
+      if (!((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)))
+        align(ap[i], ap[j]);
+    }
+    formatBits(0);
+    if (ver >= 7) {
+      var rem = ver;
+      for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vbits = (ver << 12) | rem;
+      for (i = 0; i < 18; i++) {
+        var dark = bit(vbits, i), a = size - 11 + i % 3, b = Math.floor(i / 3);
+        setFn(a, b, dark); setFn(b, a, dark);
+      }
+    }
+
+    var idx = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (j = 0; j < 2; j++) {
+          x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          y = upward ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < codewords.length * 8) {
+            mod[y][x] = bit(codewords[idx >>> 3], 7 - (idx & 7));
+            idx++;
+          }
+        }
+      }
+    }
+
+    function applyMask(m) {
+      for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) {
+        var inv;
+        switch (m) {
+          case 0: inv = (xx + yy) % 2 === 0; break;
+          case 1: inv = yy % 2 === 0; break;
+          case 2: inv = xx % 3 === 0; break;
+          case 3: inv = (xx + yy) % 3 === 0; break;
+          case 4: inv = (Math.floor(xx / 3) + Math.floor(yy / 2)) % 2 === 0; break;
+          case 5: inv = xx * yy % 2 + xx * yy % 3 === 0; break;
+          case 6: inv = (xx * yy % 2 + xx * yy % 3) % 2 === 0; break;
+          default: inv = ((xx + yy) % 2 + xx * yy % 3) % 2 === 0;
+        }
+        if (!fn[yy][xx] && inv) mod[yy][xx] = !mod[yy][xx];
+      }
+    }
+
+    var best = 0, bestScore = Infinity;
+    for (var m = 0; m < 8; m++) {
+      applyMask(m); formatBits(m);
+      var s = penalty(mod);
+      if (s < bestScore) { bestScore = s; best = m; }
+      applyMask(m);
+    }
+    applyMask(best); formatBits(best);
+    return mod;
+  }
+
+  function toBytes(text) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(text));
+    var s = unescape(encodeURIComponent(text)), out = [];
+    for (var i = 0; i < s.length; i++) out.push(s.charCodeAt(i));
+    return out;
+  }
+
+  function encode(text) {
+    var bytes = toBytes(text), ver;
+    for (ver = 1; ver <= MAX_VER; ver++) {
+      var need = 4 + (ver < 10 ? 8 : 16) + bytes.length * 8;
+      if (need <= dataCodewords(ver) * 8) break;
+    }
+    if (ver > MAX_VER) throw new Error('QR verisi çok uzun');
+    return buildMatrix(addEccAndInterleave(encodeData(bytes, ver), ver), ver);
+  }
+
+  function toSvg(text, color) {
+    var m = encode(text), n = m.length, q = 4, d = '', x, y, s;
+    for (y = 0; y < n; y++) {
+      x = 0;
+      while (x < n) {
+        if (m[y][x]) {
+          s = x;
+          while (x < n && m[y][x]) x++;
+          d += 'M' + (s + q) + ',' + (y + q) + 'h' + (x - s) + 'v1h-' + (x - s) + 'z';
+        } else { x++; }
+      }
+    }
+    var t = n + 2 * q;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges" role="img" aria-label="Toplu taşıma QR kodu">' +
+      '<rect width="' + t + '" height="' + t + '" fill="#ffffff"/><path d="' + d + '" fill="' + (color || '#000000') + '"/></svg>';
+  }
+
+  return { encode: encode, toSvg: toSvg };
+})();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function fmtInt(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+      function fmtNum(n) {
+        var s = (Math.round(n * 10) / 10).toFixed(1);
+        if (s.slice(-2) === '.0') s = s.slice(0, -2);
+        return s.replace('.', ',');
+      }
+      function parseNum(v) {
+        var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
+        if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+        return parseFloat(s);
+      }
+
+      function animateValue(el, to, fmtFn, dur) {
+        var from = (typeof el._v === 'number') ? el._v : 0;
+        cancelAnimationFrame(el._raf);
+        var start = performance.now();
+        function tick(t) {
+          var p = Math.min(1, (t - start) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          var v = from + (to - from) * e;
+          el._v = v;
+          el.textContent = fmtFn(v);
+          if (p < 1) { el._raf = requestAnimationFrame(tick); }
+          else { el._v = to; el.textContent = fmtFn(to); }
+        }
+        el._raf = requestAnimationFrame(tick);
+      }
+
+      var toastTimer;
+      function showToast(msg, icon) {
+        $('toastText').textContent = msg;
+        $('toast').firstElementChild.textContent = icon || 'ℹ️';
+        $('toast').classList.remove('hidden-toast');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { $('toast').classList.add('hidden-toast'); }, 4200);
+      }
+
+      function launchConfetti() {
+        var layer = $('confettiLayer');
+        var colors = ['#10b981', '#34d399', '#fbbf24', '#065f46', '#a7f3d0', '#f59e0b'];
+        for (var i = 0; i < 70; i++) {
+          var p = document.createElement('div');
+          p.className = 'confetti-piece';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.background = colors[Math.floor(Math.random() * colors.length)];
+          p.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+          p.style.animationDelay = (Math.random() * 0.6) + 's';
+          p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+          layer.appendChild(p);
+        }
+        setTimeout(function () { layer.innerHTML = ''; }, 5500);
+      }
+
+      var TARGET_SAVING = 25;
+      var DISCOUNT = 15;
+      var COUPON = 'YB-INDIRIM15';
+
+      var state = { carbon: 42.5, points: 1250 };
+
+      var bills = {
+        electric: { label: 'Elektrik', unit: 'kWh', color: '#059669', carbonFactor: 0.45, prev: 240, now: 195, credited: 45, bonusGiven: false },
+        water:    { label: 'Su',       unit: 'm³',  color: '#0ea5a4', carbonFactor: 0.35, prev: 20,  now: 17,  credited: 3,  bonusGiven: false },
+        gas:      { label: 'Doğalgaz', unit: 'm³',  color: '#d97706', carbonFactor: 2.0,  prev: 100, now: 90,  credited: 10, bonusGiven: false }
+      };
+
+      function percentFor(prev, now) {
+        if (prev <= 0 || now >= prev) return 0;
+        var savingPct = (prev - now) / prev * 100;
+        if (savingPct >= TARGET_SAVING) return 100;
+        return Math.min(99, Math.floor(savingPct / TARGET_SAVING * 100 + 1e-9));
+      }
+      function derive(b) {
+        b.goal = b.prev * (1 - TARGET_SAVING / 100);
+        b.percent = percentFor(b.prev, b.now);
+        b.left = Math.max(0, b.now - b.goal);
+        b.coupon = b.percent >= 100 ? COUPON : null;
+      }
+      Object.keys(bills).forEach(function (k) { derive(bills[k]); });
+
+      var currentTab = 'electric';
+
+      $('carbonValue')._v = state.carbon;
+      $('pointsValue')._v = state.points;
+
+      function updateBadges(pulse) {
+        animateValue($('carbonValue'), state.carbon, function (v) { return v.toFixed(1); }, 1400);
+        animateValue($('pointsValue'), state.points, fmtInt, 1400);
+        if ($('marketPointsMirror')) {
+          $('marketPointsMirror').textContent = fmtInt(state.points);
+        }
+        if (pulse) {
+          ['carbonBadge', 'pointsBadge'].forEach(function (id) {
+            var el = $(id);
+            el.classList.remove('pulse-badge');
+            void el.offsetWidth;
+            el.classList.add('pulse-badge');
+            setTimeout(function () { el.classList.remove('pulse-badge'); }, 2300);
           });
         }
-
-        wrap.appendChild(row);
-      });
-    }
-
-    function rozetleriCiz() {
-      const wrap = document.getElementById("rozetListesi");
-      wrap.innerHTML = "";
-      let acikAdet = 0;
-
-      ROZETLER.forEach((r) => {
-        const acik = r.acikMi(durum);
-        if (acik) acikAdet += 1;
-        const card = document.createElement("div");
-        card.className = "badge-card" + (acik ? " unlocked" : "");
-        card.innerHTML = `
-          <div class="b-icon">${acik ? r.ikon : "🔒"}</div>
-          <div class="b-name">${r.ad}</div>
-          <div class="b-req">${acik ? "Açıldı" : r.kosulMetin}</div>
-        `;
-        wrap.appendChild(card);
-      });
-
-      document.getElementById("acikRozetSayisi").textContent = acikAdet;
-    }
-
-    function olcekCubugunuGuncelle(hedef) {
-      const ceyrek = Math.round(hedef / 4000);
-      const etiketler = [
-        "0",
-        ceyrek + "K",
-        (ceyrek * 2) + "K",
-        (ceyrek * 3) + "K",
-        Math.round(hedef / 1000) + "K"
-      ];
-      document.getElementById("olcekCubugu").innerHTML =
-        etiketler.map((t) => `<span>${t}</span>`).join("");
-    }
-
-    function lunaparkBiletDurumunuCiz(hedef) {
-      const hedefTamam = durum.adim >= hedef;
-      const btn = document.getElementById("lunaparkBiletBtn");
-      const notEl = document.getElementById("lunaparkDurumNotu");
-      const kartEl = document.getElementById("lunaparkBiletKart");
-
-      if (hedefTamam) {
-        btn.disabled = false;
-        btn.classList.add("unlocked");
-        notEl.textContent = "Aylık adım hedefin tamamlandı! Lunapark biletini oluşturabilirsin.";
-      } else {
-        btn.disabled = true;
-        btn.classList.remove("unlocked");
-        notEl.textContent = "Bilet, aylık adım hedefi tamamlandığında aktifleşir.";
       }
 
-      if (durum.lunaparkBiletKodu && hedefTamam) {
-        kartEl.classList.add("visible");
-        document.getElementById("biletSahibiMetin").textContent =
-          `${adSoyad} • ${hedef.toLocaleString("tr-TR")} Adım Hedefi Tamamlandı`;
-        document.getElementById("biletKoduDeger").textContent = durum.lunaparkBiletKodu;
-      } else {
-        kartEl.classList.remove("visible");
-      }
-    }
+      var CIRC = 2 * Math.PI * 90;
+      var ring = $('ringProgress');
+      ring.setAttribute('stroke-dasharray', CIRC.toFixed(2));
 
-    function kaydetVeCiz() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(durum));
-
-      const hedef = Number(durum.aylikHedef) || 120000;
-      document.getElementById("aylikHedefSec").value = String(hedef);
-      document.getElementById("aylikHedefDeger").textContent = hedef.toLocaleString("tr-TR");
-      olcekCubugunuGuncelle(hedef);
-
-      document.getElementById("yesilPuanDeger").textContent = durum.puan.toLocaleString("tr-TR");
-      document.getElementById("seviyeRozeti").textContent = seviyeBul(durum.puan);
-      document.getElementById("anaKarakter").innerHTML = karakterSvg(130, durum.avatar);
-      document.getElementById("ustAvatar").innerHTML = karakterSvg(38, durum.avatar);
-      document.getElementById("dunyaAvatar").innerHTML = karakterSvg(50, durum.avatar);
-      document.getElementById("seriAvatar").innerHTML = karakterSvg(32, durum.avatar);
-
-      const yuzdeHam = (durum.adim / hedef) * 100;
-      const yuzdeGosterim = yuzdeHam >= 100
-        ? "100"
-        : (yuzdeHam % 1 === 0 ? String(Math.round(yuzdeHam)) : yuzdeHam.toFixed(1).replace(".", ","));
-
-      const kesir = Math.min(1, durum.adim / hedef);
-      const kalanAdim = Math.max(0, hedef - durum.adim);
-
-      document.getElementById("aylikAdimDeger").textContent = durum.adim.toLocaleString("tr-TR");
-      document.getElementById("aylikYuzde").textContent = "%" + yuzdeGosterim;
-      document.getElementById("aylikBar").style.width = Math.min(100, yuzdeHam) + "%";
-      document.getElementById("hedefKalanMetin").textContent = kalanAdim > 0
-        ? `Hedefe ${kalanAdim.toLocaleString("tr-TR")} adım kaldı. Biraz daha yürü!`
-        : "Tebrikler! 120.000 aylık adım hedefine ulaştın ve lunapark biletini açtın!";
-
-      const yorungeEl = document.getElementById("yesilYorunge");
-      yorungeEl.setAttribute("stroke-dashoffset", (YORUNGE_CEVRE * (1 - kesir)).toFixed(2));
-      yorungeEl.setAttribute("stroke", kesir >= 1 ? "#15803d" : "#22c55e");
-
-      const kitaRengi = kesir >= 1 ? "#16a34a" : (kesir >= 0.5 ? "#22c55e" : "#86efac");
-      document.getElementById("kita1").setAttribute("fill", kitaRengi);
-      document.getElementById("kita2").setAttribute("fill", kitaRengi);
-      document.getElementById("kita3").setAttribute("fill", kitaRengi);
-
-      const radyan = (((kesir * 360) - 90) * Math.PI) / 180;
-      const x = Math.cos(radyan) * 74;
-      const y = Math.sin(radyan) * 74;
-      document.getElementById("dunyaAvatar").style.transform =
-        `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-
-      const gunlukOrt = Math.round(durum.adim / 30);
-      document.getElementById("gunlukOrtDeger").textContent = "~" + gunlukOrt.toLocaleString("tr-TR");
-
-      const yuruyusKm = ((durum.adim * 0.75) / 1000).toFixed(1).replace(".", ",");
-      const onlenenKarbonKg = ((durum.adim * 0.1) / 1000).toFixed(1).replace(".", ",");
-      document.getElementById("onlenenKarbonDeger").textContent = `${onlenenKarbonKg} kg CO₂`;
-      document.getElementById("yuruyusKmDeger").textContent = `≈ ${yuruyusKm} km yürüyüş`;
-
-      const seriGun = durum.adim > 0 ? Math.max(1, Math.min(30, Math.floor(durum.adim / 1000) + 1)) : 0;
-      document.getElementById("seriGunDeger").textContent = `${seriGun} gün`;
-
-      const dot = document.getElementById("sensorDot");
-      const sensorText = document.getElementById("sensorDurumText");
-      if (durum.kaynak) {
-        dot.classList.add("active");
-        sensorText.textContent = durum.kaynak;
-      } else {
-        dot.classList.remove("active");
-        sensorText.textContent = "Henüz sensör / sağlık verisi bağlanmadı";
-      }
-
-      const co2Kg = ((durum.adim * 0.1) / 1000 + durum.puan * 0.02).toFixed(2);
-      document.getElementById("co2Degeri").textContent = co2Kg;
-
-      lunaparkBiletDurumunuCiz(hedef);
-      gorevListesiniCiz();
-      rozetleriCiz();
-    }
-
-    document.getElementById("lunaparkBiletBtn").addEventListener("click", () => {
-      const hedef = Number(durum.aylikHedef) || 120000;
-      if (durum.adim < hedef) {
-        bildirimGoster("Önce aylık adım hedefini tamamlamalısın!");
-        return;
-      }
-      if (!durum.lunaparkBiletKodu) {
-        const rastgeleSayi = Math.floor(1000 + Math.random() * 9000);
-        durum.lunaparkBiletKodu = `LNP-120K-${rastgeleSayi}`;
-      }
-      kaydetVeCiz();
-      bildirimGoster("🎡 Lunapark biletin oluşturuldu!");
-    });
-
-    document.getElementById("aylikHedefSec").addEventListener("change", (e) => {
-      durum.aylikHedef = Number(e.target.value) || 120000;
-      kaydetVeCiz();
-      bildirimGoster(`Aylık adım hedefi ${durum.aylikHedef.toLocaleString("tr-TR")} adım olarak güncellendi.`);
-    });
-
-    let geciciAvatar = kopyala(durum.avatar);
-    const modalEl = document.getElementById("avatarModal");
-
-    function chipGrubuOlustur(containerId, liste, seciliDeger, onSec) {
-      const wrap = document.getElementById(containerId);
-      wrap.innerHTML = "";
-      liste.forEach((item) => {
-        const gereken = item.gerekenPuan || 0;
-        const kilitli = durum.puan < gereken;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip-btn" +
-          (item.id === seciliDeger ? " active" : "") +
-          (kilitli ? " locked" : "");
-        btn.textContent = kilitli ? `🔒 ${item.ad} (${gereken} YP)` : item.ad;
-        btn.addEventListener("click", () => {
-          if (kilitli) {
-            bildirimGoster(`Bu parçayı açmak için ${gereken} Yeşil Puan gerekiyor!`);
-            return;
-          }
-          onSec(item.id);
-          modalOnizlemeGuncelle();
-        });
-        wrap.appendChild(btn);
-      });
-    }
-
-    function modalOnizlemeGuncelle() {
-      document.getElementById("modalKarakterOnizleme").innerHTML = karakterSvg(150, geciciAvatar);
-      const kAd = KARAKTERLER.find((x) => x.id === geciciAvatar.karakter)?.ad || "";
-      const gAd = KIYAFETLER.find((x) => x.id === geciciAvatar.kiyafet)?.ad || "";
-      document.getElementById("kombinOzeti").textContent = `${kAd} • ${gAd}`;
-
-      chipGrubuOlustur("karakterSecenekleri", KARAKTERLER, geciciAvatar.karakter, (v) => (geciciAvatar.karakter = v));
-      chipGrubuOlustur("kiyafetSecenekleri", KIYAFETLER, geciciAvatar.kiyafet, (v) => (geciciAvatar.kiyafet = v));
-      chipGrubuOlustur("sapkaSecenekleri", SAPKALAR, geciciAvatar.sapka, (v) => (geciciAvatar.sapka = v));
-      chipGrubuOlustur("aksesuarSecenekleri", AKSESUARLAR, geciciAvatar.aksesuar, (v) => (geciciAvatar.aksesuar = v));
-    }
-
-    document.getElementById("avatarDuzenleAcBtn").addEventListener("click", () => {
-      geciciAvatar = kopyala(durum.avatar);
-      modalOnizlemeGuncelle();
-      modalEl.classList.add("open");
-    });
-
-    document.getElementById("avatarKapatBtn").addEventListener("click", () => {
-      modalEl.classList.remove("open");
-    });
-
-    document.getElementById("avatarKaydetBtn").addEventListener("click", () => {
-      durum.avatar = kopyala(geciciAvatar);
-      kaydetVeCiz();
-      modalEl.classList.remove("open");
-      bildirimGoster("Yeni avatar ve kıyafet kombinin kaydedildi!");
-    });
-
-    let sensorAktif = false;
-    let sonAdimZamani = 0;
-
-    function hareketAlgila(e) {
-      const acc = e.accelerationIncludingGravity || e.acceleration;
-      if (!acc) return;
-      const buyukluk = Math.sqrt((acc.x || 0) ** 2 + (acc.y || 0) ** 2 + (acc.z || 0) ** 2);
-      const simdi = Date.now();
-      if (buyukluk > 13.2 && simdi - sonAdimZamani > 380) {
-        sonAdimZamani = simdi;
-        durum.adim += 1;
-        durum.kaynak = "Telefon hareket sensörü aktif (canlı sayılıyor)";
-        kaydetVeCiz();
-      }
-    }
-
-    document.getElementById("sensorBaslatBtn").addEventListener("click", async () => {
-      if (sensorAktif) {
-        bildirimGoster("Telefon hareket sensörü zaten açık.");
-        return;
-      }
-      if (typeof DeviceMotionEvent === "undefined") {
-        bildirimGoster("Bu cihazda hareket sensörü desteklenmiyor; Sağlık dosyası yükleyebilirsin.");
-        return;
-      }
-      try {
-        if (typeof DeviceMotionEvent.requestPermission === "function") {
-          const izin = await DeviceMotionEvent.requestPermission();
-          if (izin !== "granted") {
-            bildirimGoster("Hareket sensörü izni verilmedi.");
-            return;
-          }
+      function billMessage(b) {
+        if (b.percent >= 100) {
+          return '🎉 Hedef tamamlandı! Bir sonraki faturanda %' + DISCOUNT + ' indirim kazandın.';
         }
-        window.addEventListener("devicemotion", hareketAlgila);
-        sensorAktif = true;
-        durum.kaynak = "Telefon hareket sensörü aktif (canlı sayılıyor)";
-        kaydetVeCiz();
-        bildirimGoster("Sensör başlatıldı! Yürüdükçe adım sayın artacak.");
-      } catch (_) {
-        bildirimGoster("Sensör başlatılamadı (mobil cihaz ve HTTPS gerekir).");
+        return '%' + b.percent + ' Doldu — Bir sonraki faturada %' + DISCOUNT + ' indirim için son ' + fmtNum(b.left) + ' ' + b.unit + ' tasarruf kaldı!';
       }
-    });
 
-    document.getElementById("healthDosyaInput").addEventListener("change", (event) => {
-      const dosya = event.target.files?.[0];
-      if (!dosya) return;
-      const okuyucu = new FileReader();
-      okuyucu.onload = () => {
-        const icerik = String(okuyucu.result || "");
-        let okunanAdim = 0;
+      function renderBill(key) {
+        var b = bills[key];
+        var done = b.percent >= 100;
 
-        if (icerik.includes("HKQuantityTypeIdentifierStepCount")) {
-          const eslesmeler = [...icerik.matchAll(/HKQuantityTypeIdentifierStepCount[^>]*value="(\d+)"/g)];
-          if (eslesmeler.length > 0) {
-            okunanAdim = eslesmeler.slice(-50).reduce((t, m) => t + Number(m[1] || 0), 0);
-          }
-        }
-        if (!okunanAdim && dosya.name.toLowerCase().endsWith(".json")) {
-          try {
-            const veri = JSON.parse(icerik);
-            const bul = (obj) => {
-              if (!obj || typeof obj !== "object") return 0;
-              for (const [k, v] of Object.entries(obj)) {
-                if (/step|adim/i.test(k) && typeof v === "number") return v;
-                if (typeof v === "object") {
-                  const ic = bul(v);
-                  if (ic > 0) return ic;
-                }
-              }
-              return 0;
-            };
-            okunanAdim = bul(veri);
-          } catch (_) {}
-        }
-        if (!okunanAdim) {
-          const sayilar = [...icerik.matchAll(/(?:steps|adim|adım)[^\d]*(\d{2,6})/gi)];
-          if (sayilar.length > 0) okunanAdim = Number(sayilar[sayilar.length - 1][1]);
-        }
+        ring.setAttribute('stroke', done ? '#10b981' : b.color);
+        ring.style.strokeDashoffset = (CIRC * (1 - b.percent / 100)).toFixed(2);
+        animateValue($('ringPercent'), b.percent, function (v) { return '%' + Math.round(v); }, 1200);
 
-        if (okunanAdim > 0) {
-          durum.adim = Math.floor(okunanAdim);
-          durum.kaynak = `${dosya.name} dosyasından ${durum.adim.toLocaleString("tr-TR")} adım alındı`;
-          kaydetVeCiz();
-          bildirimGoster(`Sağlık verisi okundu: ${durum.adim.toLocaleString("tr-TR")} adım!`);
+        var badge = $('ringBadge');
+        if (done) {
+          badge.textContent = '✓ %' + DISCOUNT + ' İndirim Kazanıldı';
+          badge.className = 'mt-2 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full px-3 py-1';
         } else {
-          bildirimGoster("Dosyada geçerli adım verisi bulunamadı.");
+          badge.textContent = '%' + DISCOUNT + ' İndirim Hedefi';
+          badge.className = 'mt-2 text-xs font-bold bg-amber-100 text-amber-700 rounded-full px-3 py-1';
         }
+
+        $('billMessage').textContent = billMessage(b);
+        $('statPrev').textContent = fmtNum(b.prev) + ' ' + b.unit;
+        $('statNow').textContent = fmtNum(b.now) + ' ' + b.unit;
+        $('statGoal').textContent = '≤ ' + fmtNum(b.goal) + ' ' + b.unit;
+
+        var box = $('couponBox');
+        if (b.coupon) {
+          $('couponCode').textContent = b.coupon;
+          box.classList.remove('hidden');
+          box.classList.remove('fade-in'); void box.offsetWidth; box.classList.add('fade-in');
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+
+      function setTab(key) {
+        currentTab = key;
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === key;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = 'tab-btn flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition ' +
+            (active ? 'bg-emerald900 text-white shadow' : 'text-emerald-700 hover:bg-mint100');
+        });
+        renderBill(key);
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setTab(btn.getAttribute('data-tab')); });
+      });
+
+      $('copyCouponBtn').addEventListener('click', function () {
+        var code = $('couponCode').textContent;
+        function done() { showToast('Kupon kodu kopyalandı: ' + code, '📋'); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, fallback);
+        } else { fallback(); }
+      });
+
+      /* =========================================================
+         DOA AMBALAJ TARAMA MODÜLÜ (YENİ)
+      ========================================================= */
+      var doaPending = null;
+
+      function setDoaState(mode) {
+        $('doaIdleState').classList.toggle('hidden', mode !== 'idle');
+        $('doaLoadingState').classList.toggle('hidden', mode !== 'loading');
+        $('doaResultState').classList.toggle('hidden', mode !== 'result');
+        $('doaErrorState').classList.toggle('hidden', mode !== 'error');
+      }
+
+      $('doaResetBtn').addEventListener('click', function () {
+        $('doaImageInput').value = '';
+        $('doaFileName').textContent = 'PNG, JPG veya WEBP görsel seçin';
+        setDoaState('idle');
+      });
+
+      function displayDoaResult(veri) {
+        if (veri.uygun_mu === false) {
+          $('doaImageInput').value = '';
+          $('doaErrorText').textContent = veri.hata_mesaji || 'Bu ambalaj görseli daha önce taratılmış. Güvenlik gereği aynı ambalaj tekrar taranamaz!';
+          setDoaState('error');
+          showToast('Güvenlik Uyarısı: Aynı ambalaj tekrar taranamaz!', '🛡️');
+          return;
+        }
+        doaPending = {
+          carbon: Number(veri.karbon_tasarrufu) || 0.08,
+          points: Number(veri.kazanilan_puan) || 15,
+          tur: veri.ambalaj_turu || 'Depozitolu Ambalaj',
+          adet: Number(veri.adet) || 1
+        };
+
+        var hashEtiketi = veri.dogrulama_hash ? ' · 🔒 ID: #' + veri.dogrulama_hash : '';
+        $('doaMaterialBadge').textContent = '♻️ ' + doaPending.tur;
+        $('doaCountBadge').textContent = doaPending.adet + ' Adet' + hashEtiketi;
+        $('doaDepositVal').textContent = (Number(veri.depozito_tl) || 0.25).toFixed(2).replace('.', ',') + ' ₺';
+        $('doaCarbonVal').textContent = '+' + doaPending.carbon.toFixed(2).replace('.', ',') + ' kg';
+        $('doaPointsVal').textContent = '+' + doaPending.points + ' YP';
+        $('doaAiNote').textContent = '🤖 ' + (veri.ai_notu || 'Ambalaj başarıyla tanımlandı ve geri dönüşüme kazandırıldı.');
+
+        var applyBtn = $('doaApplyBtn');
+        applyBtn.disabled = false;
+        applyBtn.textContent = '✅ Yeşil Puanı Cüzdana Ekle';
+        applyBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-2.5 text-sm shadow transition';
+
+        setDoaState('result');
+      }
+
+      $('doaImageInput').addEventListener('change', async function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+
+        $('doaFileName').textContent = '📄 Seçilen dosya: ' + file.name;
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $('doaPreviewImg').src = e.target.result;
+          setDoaState('loading');
+        };
+        reader.readAsDataURL(file);
+
+        var formData = new FormData();
+        formData.append('file', file);
+
+        try {
+          var res = await fetch('/doa-tara', {
+            method: 'POST',
+            body: formData
+          });
+          if (!res.ok) throw new Error('Sunucu hatası');
+          var veri = await res.json();
+
+          displayDoaResult(veri);
+          showToast('DOA ambalaj analizi tamamlandı!', '♻️');
+        } catch (err) {
+          setDoaState('idle');
+          showToast('AI sunucusuna bağlanılamadı. Python sunucusunun çalıştığından emin olun.', '⚠️');
+        }
+      });
+
+      $('doaDemoBtn').addEventListener('click', function () {
+        displayDoaResult({
+          uygun_mu: true,
+          ambalaj_turu: 'PET Plastik Su Şişesi (500 ml)',
+          adet: 3,
+          depozito_tl: 0.75,
+          kazanilan_puan: 45,
+          karbon_tasarrufu: 0.24,
+          ai_notu: 'Harika! 3 adet PET şişeyi DOA sistemine kazandırarak plastik kirliliğini önledin.'
+        });
+        showToast('Örnek DOA ambalaj taraması simüle edildi.', '✨');
+      });
+
+      $('doaApplyBtn').addEventListener('click', function () {
+        if (!doaPending) return;
+        state.carbon += doaPending.carbon;
+        state.points += doaPending.points;
+        updateBadges(true);
+        launchConfetti();
+
+        showToast('+' + doaPending.points + ' YP ve +' + doaPending.carbon.toFixed(2).replace('.', ',') + ' kg CO₂ cüzdanına eklendi!', '🎉');
+
+        var btn = $('doaApplyBtn');
+        btn.disabled = true;
+        btn.textContent = '✓ Cüzdana Eklendi';
+        btn.className = 'w-full bg-slate-200 text-slate-500 font-bold rounded-xl py-2.5 text-sm cursor-not-allowed';
+        doaPending = null;
+      });
+
+      /* =========================================================
+         FATURA ANALİZ MODALI + GERÇEK AI OCR ENTEGRASYONU
+      ========================================================= */
+      var modal = $('analysisModal');
+      var busy = false;
+      var modalType = 'electric';
+      var pending = null;
+      var aiComment = "";
+
+      var demoValues = {
+        electric: { prev: 240, now: 170 },
+        water:    { prev: 20,  now: 14 },
+        gas:      { prev: 100, now: 72 }
       };
-      okuyucu.readAsText(dosya);
-      event.target.value = "";
-    });
 
-    document.getElementById("testAdBtn").addEventListener("click", () => {
-      const u = new URL(window.location.href);
-      u.searchParams.set("ad", "Nisa");
-      u.searchParams.set("soyad", "Test");
-      window.location.href = u.toString();
-    });
+      function showView(name) {
+        ['viewForm', 'viewLoading', 'viewResult'].forEach(function (id) {
+          $(id).classList.toggle('hidden', id !== name);
+        });
+      }
 
-    document.getElementById("testYariTurBtn").addEventListener("click", () => {
-      durum.adim = 60000;
-      durum.kaynak = "Test verisi (60.000 adım)";
-      kaydetVeCiz();
-      bildirimGoster("60.000 adım (%50) ayarlandı!");
-    });
+      function setModalType(type) {
+        modalType = type;
+        document.querySelectorAll('.type-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-type') === type;
+          btn.className = 'type-btn rounded-xl py-3 text-sm font-semibold border transition ' +
+            (active ? 'bg-emerald900 text-white border-emerald900 shadow' : 'bg-mint50 text-emerald-700 border-mint200 hover:bg-mint100');
+        });
+        document.querySelectorAll('.unit-label').forEach(function (el) { el.textContent = bills[type].unit; });
+        hideError();
+      }
+      document.querySelectorAll('.type-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setModalType(btn.getAttribute('data-type')); });
+      });
 
-    document.getElementById("testTamTurBtn").addEventListener("click", () => {
-      durum.adim = 120000;
-      durum.kaynak = "Test verisi (120.000 adım — Hedef tamamlandı)";
-      kaydetVeCiz();
-      bildirimGoster("120.000 adım (%100 yemyeşil) ayarlandı!");
-    });
+      function showError(msg) { var e = $('formError'); e.textContent = msg; e.classList.remove('hidden'); }
+      function hideError() { $('formError').classList.add('hidden'); }
 
-    document.getElementById("sifirlaBtn").addEventListener("click", () => {
-      durum = kopyala(varsayilanDurum);
-      kaydetVeCiz();
-      bildirimGoster("İlerleme sıfırlandı.");
-    });
+      function openModal() {
+        $('inPrev').value = '';
+        $('inNow').value = '';
+        $('billImageInput').value = '';
+        $('selectedFileName').textContent = 'JPG, PNG veya WEBP formatında görsel yükleyin';
+        $('ocrPreviewImg').classList.add('hidden');
+        $('ocrMockDoc').classList.remove('hidden');
+        aiComment = "";
+        $('refInfoBanner').classList.add('hidden');
+        setModalType(currentTab);
+        showView('viewForm');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+      function closeAnalysisModal(force) {
+        if (busy && !force) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
 
-    kaydetVeCiz();
+      $('uploadBtn').addEventListener('click', openModal);
+      $('modalCloseX').addEventListener('click', function () { closeAnalysisModal(false); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeAnalysisModal(false); });
+
+      $('billImageInput').addEventListener('change', async function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+
+        $('selectedFileName').textContent = '📄 Seçilen dosya: ' + file.name;
+        hideError();
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          $('ocrPreviewImg').src = e.target.result;
+          $('ocrPreviewImg').classList.remove('hidden');
+          $('ocrMockDoc').classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+
+        busy = true;
+        showView('viewLoading');
+        var bar = $('ocrBar');
+        bar.style.transition = 'none';
+        bar.style.width = '15%';
+        void bar.offsetWidth;
+        bar.style.transition = 'width 3s ease';
+        bar.style.width = '85%';
+        $('ocrSub').textContent = 'Gemini Vision faturayı inceliyor…';
+
+        var formData = new FormData();
+        formData.append('file', file);
+
+        try {
+          var res = await fetch('/fatura-oku', {
+            method: 'POST',
+            body: formData
+          });
+          if (!res.ok) throw new Error('Sunucu hatası');
+          var veri = await res.json();
+          if (veri.hata) {
+          busy = false;
+          showView('viewForm');
+            showError(veri.hata);
+            return;
+          }
+          bar.style.width = '100%';
+          busy = false;
+
+          if (veri.fatura_turu && bills[veri.fatura_turu]) {
+            setModalType(veri.fatura_turu);
+          }
+          $('inPrev').value = veri.gecen_ay || '';
+          $('inNow').value = veri.bu_ay || '';
+          aiComment = veri.ai_yorum || '';
+          if (veri.referans_kullanildi_mi) {
+            $('refInfoBanner').classList.remove('hidden');
+          } else {
+             $('refInfoBanner').classList.add('hidden');
+            }
+
+          showView('viewForm');
+          [$('inPrev'), $('inNow')].forEach(function (inp) {
+            var wrap = inp.parentElement;
+            wrap.classList.remove('flash-field'); void wrap.offsetWidth; wrap.classList.add('flash-field');
+          });
+          showToast('Yapay zeka faturayı okudu! Değerleri onaylayıp Analiz Et\'e basın.', '🤖');
+        } catch (err) {
+          busy = false;
+          showView('viewForm');
+          showError('AI sunucusuna (http://127.0.0.1:8000) bağlanılamadı. Python sunucusunun çalıştığından emin olun veya değerleri elle girin.');
+        }
+      });
+
+      $('demoFillBtn').addEventListener('click', function () {
+        var d = demoValues[modalType];
+        $('inPrev').value = d.prev;
+        $('inNow').value = d.now;
+        hideError();
+        [$('inPrev'), $('inNow')].forEach(function (inp) {
+          var wrap = inp.parentElement;
+          wrap.classList.remove('flash-field'); void wrap.offsetWidth; wrap.classList.add('flash-field');
+        });
+      });
+
+      [$('inPrev'), $('inNow')].forEach(function (inp) {
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('analyzeBtn').click(); });
+        inp.addEventListener('input', hideError);
+      });
+
+      $('analyzeBtn').addEventListener('click', function () {
+        var prev = parseNum($('inPrev').value);
+        var now = parseNum($('inNow').value);
+
+        if (isNaN(prev) || isNaN(now)) {
+          showError('Lütfen her iki tüketim değerini de sayı olarak girin (örn. 240 veya 17,5).');
+          return;
+        }
+        if (prev <= 0) {
+          showError('Geçen ay tüketimi sıfırdan büyük olmalıdır.');
+          return;
+        }
+
+        busy = true;
+        showView('viewLoading');
+
+        var bar = $('ocrBar');
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetWidth;
+        bar.style.transition = 'width 1.5s linear';
+        bar.style.width = '100%';
+        $('ocrSub').textContent = 'Tüketim değerleri okunuyor…';
+        setTimeout(function () { $('ocrSub').textContent = 'Dönemler karşılaştırılıyor…'; }, 500);
+        setTimeout(function () { $('ocrSub').textContent = 'Tasarruf ve karbon etkisi hesaplanıyor…'; }, 1000);
+
+        setTimeout(function () {
+          busy = false;
+          pending = computeResult(modalType, prev, now);
+          renderResult(pending);
+          showView('viewResult');
+        }, 1500);
+      });
+
+      function computeResult(type, prev, now) {
+        var b = bills[type];
+        var saved = prev - now;
+
+        if (saved <= 0) {
+          return { ok: false, type: type, prev: prev, now: now };
+        }
+
+        var savingPct = saved / prev * 100;
+        var percent = percentFor(prev, now);
+        var delta = Math.max(0, saved - b.credited);
+        var carbon = delta * b.carbonFactor;
+        var reached = percent >= 100;
+        var bonus = (reached && !b.bonusGiven) ? 100 : 0;
+        var points = Math.round(carbon * 5) + bonus;
+
+        return {
+          ok: true, type: type, prev: prev, now: now,
+          saved: saved, savingPct: savingPct, percent: percent,
+          oldPercent: b.percent, carbon: carbon, points: points,
+          bonus: bonus, reached: reached
+        };
+      }
+
+      function renderResult(r) {
+        var b = bills[r.type];
+        var v = $('viewResult');
+
+        if (!r.ok) {
+          v.innerHTML =
+            '<div class="text-center">' +
+              '<div class="w-16 h-16 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-3xl mb-3">⚠️</div>' +
+              '<h3 class="text-xl font-extrabold text-emerald900">Tasarruf Tespit Edilemedi</h3>' +
+              '<p class="text-sm text-slate-600 mt-2">Bu ayki ' + b.label.toLowerCase() + ' tüketimin (<b>' + fmtNum(r.now) + ' ' + b.unit + '</b>) geçen aydan (<b>' + fmtNum(r.prev) + ' ' + b.unit + '</b>) düşük değil.</p>' +
+              (aiComment ? '<div class="mt-3 p-3 bg-mint50 border border-mint200 rounded-xl text-xs text-emerald900">🤖 <b>AI Tavsiyesi:</b> ' + aiComment + '</div>' : '') +
+              '<p class="text-sm text-slate-500 mt-2">Gelecek ay daha az tüketerek Yeşil Puan ve indirim kazanabilirsin. 🌱</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-3 mt-6">' +
+              '<button id="retryBtn" class="bg-mint100 hover:bg-mint200 text-emerald900 font-bold rounded-xl py-3 transition">Tekrar Dene</button>' +
+              '<button id="resultCloseBtn" class="bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-xl py-3 transition">Kapat</button>' +
+            '</div>';
+          $('retryBtn').addEventListener('click', function () { showView('viewForm'); });
+          $('resultCloseBtn').addEventListener('click', function () { closeAnalysisModal(true); });
+          return;
+        }
+
+        var couponHtml = r.reached
+          ? '<div class="coupon-box mt-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald900 text-white p-4 text-center">' +
+              '<p class="font-extrabold">🎉 Tebrikler, hedef %100 doldu!</p>' +
+              '<p class="text-xs text-mint100 mt-1">Bir sonraki faturan için %' + DISCOUNT + ' indirim kuponun:</p>' +
+              '<p class="mt-2 inline-block font-mono font-extrabold tracking-widest text-lg bg-white/15 border-2 border-dashed border-white/60 rounded-xl px-4 py-2">' + COUPON + '</p>' +
+            '</div>'
+          : '<p class="mt-4 text-sm text-center text-emerald900 bg-mint50 border border-mint200 rounded-xl px-3 py-2.5">%' + DISCOUNT + ' indirim için son <b>' + fmtNum(Math.max(0, r.now - r.prev * (1 - TARGET_SAVING / 100))) + ' ' + b.unit + '</b> tasarruf kaldı.</p>';
+
+        v.innerHTML =
+          '<div class="text-center">' +
+            '<div class="w-16 h-16 mx-auto rounded-full bg-mint100 flex items-center justify-center text-3xl mb-3">✅</div>' +
+            '<h3 class="text-xl font-extrabold text-emerald900">Analiz Tamamlandı</h3>' +
+            '<p class="text-sm text-slate-600 mt-1">' + b.label + ' faturanda <b class="text-emerald-700">%' + fmtNum(r.savingPct) + '</b> tasarruf tespit edildi.</p>' +
+          '</div>' +
+          (aiComment ? '<div class="mt-3 p-3 bg-mint50 border border-mint200 rounded-xl text-xs text-emerald900 text-center">🤖 <b>AI Yorumu:</b> ' + aiComment + '</div>' : '') +
+          (!$('refInfoBanner').classList.contains('hidden') ? '<div class="mt-2 p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-800 text-center">📊 <b>Referans Kıyaslama:</b> İlk fatura olduğu için Türkiye hanehalkı ortalaması baz alındı.</div>' : '') +
+          '<div class="grid grid-cols-3 gap-2 mt-4 text-center">' +
+            '<div class="bg-mint50 border border-mint200 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-slate-400">Tasarruf</p><p class="font-extrabold text-emerald900">' + fmtNum(r.saved) + ' ' + b.unit + '</p></div>' +
+            '<div class="bg-mint50 border border-mint200 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-slate-400">Karbon</p><p class="font-extrabold text-emerald900">+' + fmtNum(r.carbon) + ' kg</p></div>' +
+            '<div class="bg-emerald900 rounded-xl py-3 px-1"><p class="text-[11px] uppercase tracking-wide text-mint200">Yeşil Puan</p><p class="font-extrabold text-white">+' + fmtInt(r.points) + ' YP</p></div>' +
+          '</div>' +
+          (r.bonus ? '<p class="text-xs text-center text-amber-700 mt-2">⭐ Bu puanlara +' + r.bonus + ' YP hedef tamamlama bonusu dahildir.</p>' : '') +
+          '<div class="mt-5">' +
+            '<div class="flex justify-between text-xs font-semibold text-emerald-700 mb-1.5"><span>Hedef İlerlemesi</span><span>%' + r.oldPercent + ' → %' + r.percent + '</span></div>' +
+            '<div class="h-3 bg-mint100 rounded-full overflow-hidden"><div id="resBar" class="bar-anim h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-700" style="width:' + r.oldPercent + '%"></div></div>' +
+          '</div>' +
+          couponHtml +
+          '<button id="applyBtn" class="mt-5 w-full bg-emerald900 hover:bg-emerald800 text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-900/20 transition">Panele Uygula ve Dön</button>';
+            
+        setTimeout(function () { var rb = $('resBar'); if (rb) rb.style.width = r.percent + '%'; }, 80);
+        $('applyBtn').addEventListener('click', function () { applyResult(r); });
+      }
+
+      function applyResult(r) {
+        closeAnalysisModal(true);
+        setTab(r.type);
+
+        setTimeout(function () {
+          var b = bills[r.type];
+          b.prev = r.prev;
+          b.now = r.now;
+          b.credited = Math.max(b.credited, r.saved);
+          if (r.bonus) b.bonusGiven = true;
+          derive(b);
+          renderBill(r.type);
+
+          state.carbon += r.carbon;
+          state.points += r.points;
+          updateBadges(true);
+
+          if (r.reached) {
+            setTimeout(function () {
+              launchConfetti();
+              showToast('Tebrikler! %' + DISCOUNT + ' indirim kuponun: ' + COUPON, '🎉');
+            }, 1100);
+          } else {
+            showToast('Analiz uygulandı: +' + fmtNum(r.carbon) + ' kg CO₂ ve +' + fmtInt(r.points) + ' YP kazandın.', '🌱');
+          }
+        }, 450);
+      }
+
+      /* =========================================================
+         ADIM MODÜLÜ
+      ========================================================= */
+      var GOAL = 200000;
+      var steps = 175000;
+      var STEP_INC = 10000;
+      var STEP_CARBON = 0.0001;
+      var STEP_METERS = 0.75;
+      var ticketBtn = $('ticketBtn');
+      var ticketReady = false;
+
+      $('stepsNow')._v = steps;
+      $('stepCarbon')._v = steps * STEP_CARBON;
+      $('dailyAvg')._v = steps / 30;
+      $('stepKm')._v = steps * STEP_METERS / 1000;
+
+      function renderSteps() {
+        var reached = steps >= GOAL;
+        var pct = Math.min(100, steps / GOAL * 100);
+
+        animateValue($('stepsNow'), steps, fmtInt, 900);
+        animateValue($('stepCarbon'), steps * STEP_CARBON, fmtNum, 900);
+        animateValue($('dailyAvg'), steps / 30, fmtInt, 900);
+        animateValue($('stepKm'), steps * STEP_METERS / 1000, fmtInt, 900);
+        $('stepsBar').style.width = pct + '%';
+
+        var pctEl = $('stepsPct');
+        if (reached) {
+          pctEl.textContent = '%' + Math.round(steps / GOAL * 100);
+          pctEl.className = 'text-sm font-bold bg-emerald-600 text-white border border-emerald-600 rounded-full px-3 py-1';
+          $('stepsRemaining').textContent = steps === GOAL
+            ? '🎉 Tebrikler! Aylık hedefi tamamladın. Ücretsiz bileti oluşturabilirsin.'
+            : '🎉 Hedef aşıldı! Hedefin ' + fmtInt(steps - GOAL) + ' adım üzerindesin.';
+
+          ticketBtn.disabled = false;
+          ticketBtn.className = 'w-full flex items-center justify-center gap-2 font-semibold rounded-2xl py-3.5 transition bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 cursor-pointer';
+          $('ticketHint').textContent = 'Hedef tamamlandı — biletin hazır!';
+          if (!ticketReady) {
+            ticketReady = true;
+            ticketBtn.classList.add('ready-pulse');
+            setTimeout(function () { ticketBtn.classList.remove('ready-pulse'); }, 3800);
+          }
+        } else {
+          pctEl.textContent = '%' + (Math.round(pct * 10) / 10).toString().replace('.', ',');
+          $('stepsRemaining').textContent = 'Hedefe ' + fmtInt(GOAL - steps) + ' adım kaldı. Biraz daha yürü!';
+        }
+      }
+
+      function floatNote(text) {
+        var card = $('carbonCard');
+        var s = document.createElement('span');
+        s.className = 'float-up absolute inset-x-0 mx-auto w-max -top-3 text-xs font-extrabold text-emerald-700 bg-white border border-emerald-200 rounded-full px-2.5 py-0.5 shadow pointer-events-none whitespace-nowrap';
+        s.textContent = text;
+        card.appendChild(s);
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
+      }
+
+      $('addStepsBtn').addEventListener('click', function () {
+        var wasReached = steps >= GOAL;
+        steps += STEP_INC;
+
+        var gainedKg = STEP_INC * STEP_CARBON;
+        var gainedYp = Math.round(gainedKg * 5);
+        state.carbon += gainedKg;
+        state.points += gainedYp;
+        updateBadges(true);
+
+        renderSteps();
+        floatNote('+' + fmtNum(gainedKg) + ' kg CO₂');
+
+        if (!wasReached && steps >= GOAL) {
+          launchConfetti();
+          showToast('Aylık adım hedefi tamamlandı! Ücretsiz toplu taşıma biniş hakkın hazır.', '🎉');
+        } else {
+          showToast('+' + fmtInt(STEP_INC) + ' adım · ' + fmtNum(gainedKg) + ' kg CO₂ engellendi · +' + gainedYp + ' YP', '🚶');
+        }
+      });
+
+      /* =========================================================
+         BİLET MODALI
+      ========================================================= */
+      var TICKET_TTL = 60;
+      var ticketId = null;
+      var ticketTimer = null;
+      var ticketEnd = 0;
+
+      function randomCode() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+        for (var i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return 'YB-' + out.slice(0, 4) + '-' + out.slice(4);
+      }
+      function randomToken() { return String(Math.floor(100000 + Math.random() * 900000)); }
+
+      function setTicketStatus(active) {
+        if (active) {
+          $('ticketStatus').className = 'inline-flex items-center gap-2 bg-mint100 border border-mint200 text-emerald900 rounded-full px-4 py-2 text-sm font-bold';
+          $('statusDot').className = 'live-dot w-2.5 h-2.5 rounded-full bg-emerald-500';
+          $('statusText').textContent = '1 Ücretsiz Toplu Taşıma Biniş Hakkı Aktif';
+        } else {
+          $('ticketStatus').className = 'inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-full px-4 py-2 text-sm font-bold';
+          $('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+          $('statusText').textContent = 'QR süresi doldu · Biniş hakkın saklı';
+        }
+      }
+
+      function paintCountdown() {
+        var ms = Math.max(0, ticketEnd - Date.now());
+        var s = Math.ceil(ms / 1000);
+        var num = $('countNum'), bar = $('countBar');
+        num.textContent = s;
+        bar.style.width = (ms / (TICKET_TTL * 1000) * 100) + '%';
+        num.className = 'inline-block text-4xl font-extrabold tabular-nums ' +
+          (s > 20 ? 'text-emerald900' : (s > 10 ? 'text-amber-600' : 'text-red-600 urgent'));
+        bar.className = 'h-full rounded-full ' + (s > 20 ? 'bg-emerald-500' : (s > 10 ? 'bg-amber-500' : 'bg-red-500'));
+        if (ms <= 0) expireQR();
+      }
+
+      function startCountdown() {
+        clearInterval(ticketTimer);
+        ticketEnd = Date.now() + TICKET_TTL * 1000;
+        paintCountdown();
+        ticketTimer = setInterval(paintCountdown, 200);
+      }
+
+      function expireQR() {
+        clearInterval(ticketTimer);
+        $('qrExpired').classList.remove('hidden');
+        $('qrExpired').classList.add('flex');
+        $('refreshQrBtn').classList.remove('hidden');
+        setTicketStatus(false);
+      }
+
+      function issueQR() {
+        var payload = 'YB:BINIS:' + ticketId + ':' + randomToken();
+        try {
+          $('qrHolder').innerHTML = QR.toSvg(payload, '#064e3b');
+        } catch (err) {
+          $('qrHolder').innerHTML = '<p class="p-6 text-sm text-red-600">QR kod oluşturulamadı.</p>';
+        }
+        $('ticketCode').textContent = ticketId;
+        $('qrExpired').classList.add('hidden');
+        $('qrExpired').classList.remove('flex');
+        $('refreshQrBtn').classList.add('hidden');
+        setTicketStatus(true);
+        startCountdown();
+      }
+
+      function openTicketModal() {
+        if (!ticketId) ticketId = randomCode();
+        issueQR();
+        $('ticketModal').classList.remove('hidden');
+        $('ticketModal').classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+      function closeTicketModal() {
+        clearInterval(ticketTimer);
+        $('ticketModal').classList.add('hidden');
+        $('ticketModal').classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      ticketBtn.addEventListener('click', function () {
+        if (ticketBtn.disabled) return;
+        openTicketModal();
+      });
+      $('refreshQrBtn').addEventListener('click', issueQR);
+      $('closeModal').addEventListener('click', closeTicketModal);
+      $('ticketCloseX').addEventListener('click', closeTicketModal);
+      $('ticketModal').addEventListener('click', function (e) { if (e.target === this) closeTicketModal(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeTicketModal();
+          closeAnalysisModal(false);
+        }
+      });
+
+      /* =========================================================
+         YEŞİL KOÇ AI ASİSTANI & 2030 PROJEKSİYONU
+      ========================================================= */
+      var coachWindow = $('coachWindow');
+      var coachMessages = $('coachMessages');
+      var coachBusy = false;
+
+      $('coachToggleBtn').addEventListener('click', function () {
+        coachWindow.classList.toggle('hidden');
+        if (!coachWindow.classList.contains('hidden')) {
+          $('coachInput').focus();
+        }
+      });
+
+      $('coachCloseBtn').addEventListener('click', function () {
+        coachWindow.classList.add('hidden');
+      });
+
+      function appendCoachMsg(text, isUser) {
+        var div = document.createElement('div');
+        if (isUser) {
+          div.className = 'ml-auto max-w-[85%] bg-emerald900 text-white rounded-2xl rounded-tr-sm p-3 text-xs leading-relaxed shadow-sm';
+          div.textContent = text;
+        } else {
+          div.className = 'mr-auto max-w-[92%] bg-white border border-mint200 text-emerald900 rounded-2xl rounded-tl-sm p-3 text-xs leading-relaxed shadow-sm whitespace-pre-line';
+          div.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+        }
+        coachMessages.appendChild(div);
+        coachMessages.scrollTop = coachMessages.scrollHeight;
+        return div;
+      }
+
+      async function askGreenCoach(questionText) {
+        var q = String(questionText || '').trim();
+        if (!q || coachBusy) return;
+
+        coachBusy = true;
+        $('coachInput').value = '';
+        appendCoachMsg(q, true);
+
+        var typingEl = appendCoachMsg('⏳ Canlı verilerin analiz ediliyor...', false);
+
+        var payload = {
+          soru: q,
+          karbon_kg: Number(state.carbon.toFixed(1)),
+          puan: Math.round(state.points),
+          adim: steps,
+          elektrik_tasarruf_yuzde: bills.electric.percent,
+          su_tasarruf_yuzde: bills.water.percent,
+          dogalgaz_tasarruf_yuzde: bills.gas.percent
+        };
+
+        try {
+          var res = await fetch('/yesil-koc', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Sunucu hatası');
+          var data = await res.json();
+          typingEl.innerHTML = (data.cevap || 'Yanıt alınamadı.').replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+        } catch (err) {
+          // Sunucu kapalıysa bile canlı verilerle akıllı yedek hesaplama (Offline Demo Güvencesi)
+          var yillikKarbon = (state.carbon * 12).toFixed(1);
+          var ucYillikAgac = Math.round((state.carbon * 12 * 4) / 22);
+          typingEl.innerHTML = '📊 <b>Canlı Veri Özeti:</b> Şu anki <b>' + state.carbon.toFixed(1) + ' kg CO₂</b> aylık tasarrufunu korursan yılda <b>' + yillikKarbon + ' kg CO₂</b> önlersin. Bu da 2030\'a kadar yaklaşık <b>' + ucYillikAgac + ' yetişkin ağacın</b> yıllık karbon emilimine eşittir! 🌳';
+        } finally {
+          coachBusy = false;
+          coachMessages.scrollTop = coachMessages.scrollHeight;
+        }
+      }
+
+      $('coachForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        askGreenCoach($('coachInput').value);
+      });
+
+      document.querySelectorAll('.coach-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          askGreenCoach(chip.getAttribute('data-q'));
+        });
+      });
+
+      /* =========================================================
+         GİRİŞ EKRANI & YAŞ TABANLI YÖNLENDİRME (18 YAŞ KONTROLÜ)
+      ========================================================= */
+      // Diğer ekip arkadaşlarınızın sitesinin adresini buraya yazabilirsiniz:
+      var GENC_SITE_URL = "https://earnest-mochi-112a1e.netlify.app/"; 
+
+      function yasHesapla(dogumTarihiStr) {
+        var bugun = new Date();
+        var dogum = new Date(dogumTarihiStr);
+        var yas = bugun.getFullYear() - dogum.getFullYear();
+        var ayFarki = bugun.getMonth() - dogum.getMonth();
+        if (ayFarki < 0 || (ayFarki === 0 && bugun.getDate() < dogum.getDate())) {
+          yas--;
+        }
+        return yas;
+      }
+
+      $('welcomeForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ad = $('userFirstName').value.trim();
+        var soyad = $('userLastName').value.trim();
+        var dogumTarihi = $('userBirthDate').value;
+        var statusBox = $('welcomeStatusBox');
+
+        if (!ad || !soyad || !dogumTarihi) return;
+
+        var yas = yasHesapla(dogumTarihi);
+
+        if (yas < 0 || yas > 120) {
+          statusBox.className = 'rounded-xl p-3 text-xs font-semibold text-center bg-red-50 text-red-700 border border-red-200';
+          statusBox.textContent = '⚠️ Lütfen geçerli bir doğum tarihi girin.';
+          statusBox.classList.remove('hidden');
+          return;
+        }
+
+        if (yas < 18) {
+          // 18 yaş altı yönlendirme senaryosu
+          statusBox.className = 'rounded-xl p-3 text-xs font-semibold text-center bg-amber-50 text-amber-800 border border-amber-200';
+          statusBox.innerHTML = '🌱 Merhaba <b>' + ad + '</b> (' + yas + ' yaş)!<br>18 yaş altı <b>Genç YeşilBakiye</b> platformuna yönlendiriliyorsun...';
+          statusBox.classList.remove('hidden');
+
+          setTimeout(function () {
+            // Ekip arkadaşlarınızın gerçek linkini GENC_SITE_URL değişkenine yazdığınızda otomatik oraya gider
+            window.location.href = GENC_SITE_URL + '?ad=' + encodeURIComponent(ad) + '&soyad=' + encodeURIComponent(soyad);
+          }, 1800);
+        } else {
+          // 18 yaş ve üzeri: Mevcut ana siteyi aç ve kişiselleştir
+          var heroGreeting = document.querySelector('section p.text-mint200');
+          if (heroGreeting) {
+            heroGreeting.textContent = 'Hoş geldin, ' + ad + ' ' + soyad + ' 🌱';
+          }
+          $('welcomeOverlay').classList.add('hidden');
+          showToast('Hoş geldin ' + ad + '! Sürdürülebilir cüzdanın hazır.', '🌿');
+        }
+      });
+      var logoutBtn = $('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function () {
+      var form = $('welcomeForm');
+      if (form) form.reset();
+
+      var statusBox = $('welcomeStatusBox');
+      if (statusBox) {
+        statusBox.classList.add('hidden');
+        statusBox.innerHTML = '';
+      }
+
+      var overlay = $('welcomeOverlay');
+      if (overlay) overlay.classList.remove('hidden');
+    });
+  }
+      /* =========================================================
+         YEŞİL PUAN HARCAMA & ETKİ MARKETİ
+      ========================================================= */
+      document.querySelectorAll('.redeem-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cost = Number(btn.getAttribute('data-cost'));
+          var id = btn.getAttribute('data-id');
+          var name = btn.getAttribute('data-name');
+          var extraCarbon = Number(btn.getAttribute('data-carbon')) || 0;
+
+          if (state.points < cost) {
+            showToast('Yetersiz Yeşil Puan! Bu ödül için ' + fmtInt(cost - state.points) + ' YP daha kazanmalısın.', '⚠️');
+            return;
+          }
+
+          state.points -= cost;
+          if (extraCarbon > 0) {
+            state.carbon += extraCarbon;
+          }
+          updateBadges(true);
+          launchConfetti();
+
+          var rastgeleKod = 'YB-' + id.toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
+          var codeBox = $('rewardCode-' + id);
+          if (codeBox) {
+            codeBox.querySelector('p:last-child').textContent = rastgeleKod;
+            codeBox.classList.remove('hidden');
+            codeBox.classList.add('fade-in');
+          }
+
+          showToast(name + ' aktif edildi! Kodun: ' + rastgeleKod, '🎉');
+        });
+      });
+
+      setTab('electric');
+      setTimeout(renderSteps, 150);
+    })();
   </script>
 </body>
-</html> 
+</html>
